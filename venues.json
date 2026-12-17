@@ -1,7 +1,7 @@
 {
  "trip": {
   "title": "Taipei · Furano · Sapporo",
-  "subtitle": "1 night Taipei · 5 nights Furano · 2 nights Sapporo (hotel to book) · 1 night Taoyuan",
+  "subtitle": "1 night Taipei · 5 nights Furano · 2 nights Sapporo (FAV LUX Susukino) · 1 night Taoyuan",
   "dates": "27 March - 5 April 2027",
   "family": "2 adults + 3 kids (11, 8, 6)",
   "hero": [
@@ -56,7 +56,7 @@
    {
     "day": "Day 6",
     "label": "Into Sapporo",
-    "detail": "Four hours at the outlet mall, then 30 minutes into Sapporo. The Sapporo hotel is still TO BOOK for 2 nights - the van stays with you until 4 Apr."
+    "detail": "Four hours at the outlet mall, then 30 minutes into Sapporo and check in at FAV LUX Sapporo Susukino for 2 nights - the van stays with you until 4 Apr."
    },
    {
     "day": "Day 8",
@@ -119,11 +119,11 @@
    },
    {
     "cat": "Lodging",
-    "item": "Sapporo, 2 nights - TO BOOK",
+    "item": "Sapporo, 2 nights (FAV LUX Sapporo Susukino)",
     "qty": 2,
-    "jpy": 24000,
-    "hkd": 1250,
-    "note": "Still to book for 2-4 Apr. Minn Sapporo Odori Station, Quintessa Hotel Sapporo or Keio Plaza Hotel Sapporo. Need minivan parking or a coin park nearby."
+    "jpy": 38334,
+    "hkd": 1955,
+    "note": "Booked via Agoda (ID 1811595694) - ¥76,667 total for 2 nights, 2 adults + 3 kids, Bunk Bed room. Charged 1 Mar 2027. Paraca car park behind hotel: ¥2,000/24h max, ¥500 guest discount."
    },
    {
     "cat": "Lodging",
@@ -270,10 +270,10 @@
    "items": [
     {
      "id": "c-sapporo",
-     "text": "BOOK NOW - Sapporo hotel, 2 nights (2-4 Apr)",
-     "done": false,
+     "text": "Booked - FAV LUX Sapporo Susukino, 2 nights (2-4 Apr)",
+     "done": true,
      "critical": true,
-     "detail": "The only stay not yet booked. Target a family room near Odori / Susukino with minivan parking: Minn Sapporo Odori Station, Quintessa Hotel Sapporo or Keio Plaza Hotel Sapporo. Early April fills fast."
+     "detail": "Agoda ID 1811595694. 7-4-2 Minami 6 Jonishi, Chuo Ward, Sapporo 064-0807. Bunk Bed room, 2 adults + 3 children, ¥76,667 total, charged 1 Mar 2027. Check-in after 15:00, check-out before 10:00. Paraca car park behind hotel (¥2,000/24h max, ¥500 guest discount). Public bath & sauna 15:00-24:00 / 6:00-9:30. Front desk unattended 22:00-07:00 (PIN code); card only, no cash."
     },
     {
      "id": "c-caramend",
@@ -1330,7 +1330,7 @@
    "place": "Furano to Sapporo",
    "tz": "JST",
    "title": "Outlet shopping, drive to Sapporo, two nights in the city",
-   "note": "2h 15m to the outlet mall, shop and eat, then 30 minutes into central Sapporo. The van stays with you until the 4 Apr drop-off at New Chitose - check the Sapporo hotel has a parking spot that takes a minivan.",
+   "note": "2h 15m to the outlet mall, shop and eat, then 30 minutes into central Sapporo and check in at FAV LUX Sapporo Susukino for 2 nights. The van stays with you until the 4 Apr drop-off at New Chitose - the hotel has a Paraca car park behind it that takes a minivan.",
    "items": [
     {
      "id": "d6-drive",
@@ -1404,39 +1404,40 @@
      "tabelog": null,
      "tier": "¥",
      "duration": "15:30-16:15",
-     "why": "The van stays with you through Sapporo and goes back to New Chitose on 4 Apr at 15:30. It is already paid for the full seven days - just check the hotel parking before booking.",
-     "tip": "Most central Sapporo hotels have no parking or a 1.55m mechanical tower that blocks a minivan. Check the hotel's self-park or a nearby 24h coin park. Fuel up before drop-off on 4 Apr.",
+     "why": "The van stays with you through Sapporo and goes back to New Chitose on 4 Apr at 15:30. It is already paid for the full seven days - the hotel has a Paraca car park behind it for the minivan.",
+     "tip": "FAV LUX's partnered Paraca car park is behind the hotel: ¥300 per 30 min, ¥2,000 per 24h maximum, and hotel guests get ¥500 off by scanning the QR code on the desk's discount ticket (one-time use, cashless only). Fuel up before drop-off on 4 Apr.",
      "hours": "Car drop-off: 4 Apr 15:30, New Chitose Airport branch",
      "flags": [
       "Keep the van - drop-off is 4 Apr 15:30 at New Chitose, not Sapporo",
-      "Sapporo hotel needs minivan-acceptable parking or a coin park nearby"
+      "Paraca car park behind FAV LUX: ¥2,000/24h max, ¥500 guest discount, cashless only"
      ]
     },
     {
      "id": "d6-hotel",
      "time": "17:00",
-     "name": "Sapporo hotel - TO BOOK (2 nights, 2-4 Apr)",
-     "jp": "札幌 ホテル（要予約）",
+     "name": "Check in - FAV LUX Sapporo Susukino",
+     "jp": "FAV LUX 札幌すすきの",
      "photos": [
       "Sapporo Odori street",
       "JR Sapporo Station",
       "Tanukikoji shopping street"
      ],
-     "maps": "Sapporo",
+     "maps": "FAV LUX Sapporo Susukino",
      "cats": [
       "logistics"
      ],
-     "drive": "Walkable to Odori Park and Tanukikoji",
+     "drive": "7-4-2 Minami 6 Jonishi, Chuo Ward",
      "kid": 3,
      "tabelog": null,
      "tier": "¥¥",
-     "duration": "TO BOOK: 2 nights, 2-4 Apr",
-     "why": "The one stay not yet booked. Target a family room or connecting rooms near Odori Park / Susukino, walkable to Tanukikoji, with self-parking or a coin park next door for the van.",
-     "tip": "Shortlist: Minn Sapporo Odori Station (apartment-style with kitchenette), Quintessa Hotel Sapporo (family rooms, Susukino), Keio Plaza Hotel Sapporo (bigger rooms, near JR Tower). Book soon - early April fills fast.",
-     "hours": "Check-in 15:00, check-out 11:00",
+     "duration": "2 nights, 2-4 Apr",
+     "why": "Booked via Agoda (ID 1811595694): Bunk Bed room, 2 adults + 3 children, 2 nights, ¥76,667 total. Check-in after 15:00, check-out before 10:00. Non-smoking room requested, express check-in, free WiFi. Charged automatically 1 Mar 2027.",
+     "tip": "Public bath and sauna on site: evening 15:00-24:00 (last entry 23:45), morning 6:00-9:30 (last entry 9:15), hotel guests only. Paraca car park behind the hotel: ¥300/30 min, ¥2,000/24h max, ¥500 guest discount (cashless only). Front desk is unattended and the entrance is locked 22:00-07:00 - access via PIN code. Card only, no cash.",
+     "hours": "Check-in after 15:00, check-out before 10:00",
      "flags": [
-      "TO BOOK: Sapporo hotel, 2 nights, 2-4 Apr - not yet confirmed",
-      "Need self-parking or nearby coin park for the 8-seater"
+      "Booked: FAV LUX Sapporo Susukino, 2 nights (2-4 Apr), Agoda ID 1811595694 - ¥76,667",
+      "Public bath & sauna 15:00-24:00 and 6:00-9:30; Paraca car park behind hotel (¥2,000/24h max, ¥500 guest discount)",
+      "Front desk unattended 22:00-07:00 (PIN code entry); card only, no cash"
      ]
     },
     {
@@ -1524,7 +1525,7 @@
      "tabelog": 3.52,
      "tier": "¥¥¥",
      "duration": "1h 30m",
-     "why": "A covered fish market a block from the hotel, and the place for grilled king crab and a kaisendon bowl you will remember.",
+     "why": "A covered fish market a block from FAV LUX Sapporo Susukino, and the place for grilled king crab and a kaisendon bowl you will remember.",
      "tip": "Name check: Nijo Market is two adjacent markets. Donburi Chaya is in the NEW 新二条市場, and Ohiso's main store is in the old one. Ohiso is closed Wednesdays - 3 April is a Saturday, so both are open.",
      "hours": "Market 08:00-18:00; restaurant hours vary",
      "flags": [
@@ -1622,19 +1623,19 @@
    "place": "Sapporo to Taoyuan",
    "tz": "JST",
    "title": "Drop the van at New Chitose, fly to Taipei, Villa Bon Moment",
-   "note": "Check out of the Sapporo hotel and drive to New Chitose. The rental is booked for a 15:30 drop-off at the airport branch, which is tight against the 16:15 BR115 - move the return time earlier in the booking. Land TPE 19:15, then 15 minutes to Villa Bon Moment.",
+   "note": "Check out of FAV LUX Sapporo Susukino (by 10:00) and drive to New Chitose. The rental is booked for a 15:30 drop-off at the airport branch, which is tight against the 16:15 BR115 - move the return time earlier in the booking. Land TPE 19:15, then 15 minutes to Villa Bon Moment.",
    "items": [
     {
      "id": "d8-checkout",
-     "time": "11:00",
-     "name": "Check out - Sapporo hotel",
-     "jp": "札幌 ホテル",
+     "time": "10:00",
+     "name": "Check out - FAV LUX Sapporo Susukino",
+     "jp": "FAV LUX 札幌すすきの",
      "photos": [
       "Sapporo Odori street",
       "JR Sapporo Station",
       "Tanukikoji shopping street"
      ],
-     "maps": "Sapporo",
+     "maps": "FAV LUX Sapporo Susukino",
      "cats": [
       "logistics"
      ],
@@ -1642,11 +1643,12 @@
      "kid": 2,
      "tabelog": null,
      "tier": "¥",
-     "duration": "11:00",
-     "why": "Check out, load the van, and drive to New Chitose - about 1 hour on the Sasson Expressway with a fuel stop.",
-     "tip": "Leave Sapporo by 12:00 at the latest. Fuel up before the airport; the rental must come back full. Allow 1h for the drive plus 20 min for the shuttle from the rental branch to the terminal.",
-     "hours": "Check-out 11:00",
+     "duration": "10:00",
+     "why": "Check out by 10:00, load the van, and drive to New Chitose - about 1 hour on the Sasson Expressway with a fuel stop.",
+     "tip": "Check-out is before 10:00. The public bath opens 6:00-9:30 for a last morning soak. Leave Sapporo by 11:00 at the latest. Fuel up before the airport; the rental must come back full. Allow 1h for the drive plus 20 min for the shuttle from the rental branch to the terminal.",
+     "hours": "Check-out before 10:00",
      "flags": [
+      "Checkout 10:00 - earlier than the usual 11:00",
       "Fuel the van before drop-off",
       "Car drop-off booked 15:30 - move it earlier for the 16:15 flight"
      ]

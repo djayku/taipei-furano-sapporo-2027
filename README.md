@@ -4,7 +4,7 @@ Offline-first family travel companion & itinerary planner for Jay, Nikki & kids 
 
 - **Dates:** 27 March – 5 April 2027 (10 days)
 - **Live URL:** https://djayku.github.io/taipei-furano-sapporo-2027/
-- **Stays:** Mayer Inn Taipei (27–28 Mar) · The Shimmer Furano (28 Mar–2 Apr) · Sapporo hotel **TO BOOK** (2–4 Apr) · Villa Bon Moment Taoyuan (4–5 Apr)
+- **Stays:** Mayer Inn Taipei (27–28 Mar) · The Shimmer Furano (28 Mar–2 Apr) · FAV LUX Sapporo Susukino (2–4 Apr, booked) · Villa Bon Moment Taoyuan (4–5 Apr)
 - **Flights:** EVA BR892 HKG→TPE 27 Mar · BR116 TPE→CTS 28 Mar · BR115 CTS→TPE 4 Apr · BR809 TPE→HKG 5 Apr
 - **Car:** Mitsubishi Delica or similar 8-seater, pick-up/drop-off New Chitose branch (28 Mar 15:30 – 4 Apr 15:30)
 
@@ -17,8 +17,7 @@ Offline-first family travel companion & itinerary planner for Jay, Nikki & kids 
 
 ## Open action items
 
-1. **Book Sapporo hotel** — 2 nights, 2–4 Apr (Minn Sapporo Odori Station / Quintessa / Keio Plaza; needs minivan parking)
-2. **Amend car rental drop-off** to 14:00 on 4 Apr — current 15:30 slot is tight against the 16:15 BR115
+1. **Amend car rental drop-off** to 14:00 on 4 Apr — current 15:30 slot is tight against the 16:15 BR115
 
 ## Tech
 
