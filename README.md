@@ -10,10 +10,11 @@ Offline-first family travel companion & itinerary planner for Jay, Nikki & kids 
 
 ## Features
 
-- Day-by-day itinerary with verified hours, addresses, Google Maps links and photos
-- Tabs: Plan · Map · Budget · Checklist · Notes (plus offline editing, reactions, share/export)
-- Live JST/HKT clock, weather normals, currency converter
-- Full offline PWA (service worker, home-screen installable)
+- Social-feed redesign: story circles for each day, full-bleed photo posts, one-line WHY captions with expandable details
+- Family UGC: per-stop votes (⭐ Must · 👍 Fun · 🤔 Discuss · ❌ Skip), family takes, and a day chat note per day — all saved locally and in the share link
+- Callouts for critical flags, Tabelog ratings and kid scores on every stop
+- Bottom dock: Feed · Days · Cost · Prep (checklist, weather normals, trip shape, notes)
+- Full offline PWA (service worker, home-screen installable, share/export)
 
 ## Open action items
 

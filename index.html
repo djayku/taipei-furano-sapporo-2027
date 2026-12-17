@@ -5,529 +5,281 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>Taipei · Furano · Sapporo · 27 Mar – 5 Apr 2027</title>
 <meta name="theme-color" content="#12100e" />
-<meta name="description" content="Family itinerary for Taipei and Hokkaido, 27 March - 5 April 2027. 10 days, 5 people, 3 ski days, 3 onsens." />
+<meta name="description" content="Family trip feed for Taipei and Hokkaido, 27 March - 5 April 2027. 10 days, 5 people, 3 ski days, 3 onsens." />
 <link rel="manifest" href="manifest.webmanifest" />
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
 <link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512.png" />
-
 <meta property="og:type" content="website" />
 <meta property="og:title" content="Taipei · Furano · Sapporo" />
-<meta property="og:description" content="Ten days, five people, two islands. Day-by-day itinerary with verified hours, real photos, budget and pre-trip checklist - works with no signal." />
-<meta property="og:image" content="https://pandafam4real.github.io/furano-trip-2027/media/og-card.png" />
-<meta property="og:image:width" content="1200" />
-<meta property="og:image:height" content="630" />
+<meta property="og:description" content="Ten days, five people, two islands. A scrollable day-by-day feed with real photos, verified hours and family takes - works offline." />
+<meta property="og:image" content="https://djayku.github.io/taipei-furano-sapporo-2027/media/og-card.png" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Taipei · Furano · Sapporo" />
-<meta name="twitter:image" content="https://pandafam4real.github.io/furano-trip-2027/media/og-card.png" />
 <link rel="apple-touch-startup-image" href="media/splash.png" />
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f3ee" />
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0d0f14" />
-
-<link rel="icon" href="icons/icon-192.png" type="image/png" />
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3efe8" />
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b0d12" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
-<meta name="apple-mobile-web-app-title" content="HK Trip" />
+<meta name="apple-mobile-web-app-title" content="Japan 2027" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-<link rel="preconnect" href="https://fonts.googleapis.com"">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --paper:#f6f3ee; --card:#fffdfa; --ink:#141210; --muted:#6d655c; --line:#e3ddd3;
-  --accent:#c1440e; --accent-soft:#f7e6de; --gold:#a9832c;
-  --ski:#2c6ea8; --onsen:#8c4a2f; --wife:#b0476b; --food:#a4552a; --shop:#6b4e9e; --logi:#4a6b52;
-  --r:16px; --sh:0 1px 2px rgba(20,18,16,.05),0 8px 24px -12px rgba(20,18,16,.18);
-  --serif:'Cormorant Garamond',Georgia,serif; --sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --bg:#f3efe8; --card:#fffdf8; --ink:#17130e; --muted:#6f665b; --line:#e4ddd2;
+  --accent:#df5426; --accent-soft:#fbe7dd; --gold:#c9963a; --green:#1d8a6a;
+  --sh:0 12px 30px -20px rgba(23,19,14,.5);
+  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Inter,system-ui,sans-serif;
+  --serif:"Iowan Old Style","Palatino",Georgia,serif;
+  --safe-b:env(safe-area-inset-bottom,0px); --safe-t:env(safe-area-inset-top,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root{--bg:#0b0d12; --card:#141821; --ink:#f2efe9; --muted:#98a1ad; --line:#232a35; --accent-soft:rgba(223,84,38,.16);}
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0}
-body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.55;
-  -webkit-font-smoothing:antialiased}
-button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.5;
+  -webkit-font-smoothing:antialiased;padding-bottom:calc(86px + var(--safe-b))}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;padding:0}
 a{color:var(--accent);text-decoration:none}
-.wrap{max-width:820px;margin:0 auto;padding:0 16px 120px}
-.bar .wrap{padding-bottom:0}
-html{scroll-padding-top:0}
-.dayhead,.day{scroll-margin-top:16px}
+img{max-width:100%}
+.offline{position:fixed;top:0;left:0;right:0;z-index:60;background:#7a2d10;color:#fff;font-size:12px;font-weight:700;
+  text-align:center;padding:6px 10px;transform:translateY(-110%);transition:transform .2s}
+.offline.show{transform:none}
 
-/* ---------- masthead ---------- */
-.mast{position:relative;overflow:hidden;background:#141210;color:#f6f3ee;padding:34px 0 30px}
-.mast:before{content:"";position:absolute;inset:0;
-  background:radial-gradient(90% 120% at 82% -10%,rgba(193,68,14,.5),transparent 60%),
-             radial-gradient(70% 100% at 8% 110%,rgba(44,110,168,.36),transparent 62%);opacity:.85}
-.mast .wrap{position:relative;padding-bottom:0}
-.kicker{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#c9a227;font-weight:700}
-.mast h1{font-family:var(--serif);font-size:clamp(38px,10vw,64px);line-height:.95;margin:10px 0 6px;font-weight:600}
-.mast h1 em{font-style:italic;color:#e8b04b}
-.sub{color:#c3bab0;font-size:14px;margin:0}
-.familyline{margin-top:14px;display:inline-flex;align-items:center;gap:8px;font-size:12px;
-  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);padding:6px 12px;border-radius:999px}
-.familyline b{font-weight:600}
+/* top bar */
+.top{position:sticky;top:0;z-index:30;padding-top:var(--safe-t);
+  background:color-mix(in srgb,var(--bg) 92%,transparent);
+  -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.brandrow{display:flex;align-items:center;justify-content:space-between;padding:10px 14px 4px;max-width:560px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:9px;min-width:0}
+.logo{width:34px;height:34px;border-radius:12px;display:grid;place-items:center;font-size:17px;color:#fff;
+  background:linear-gradient(135deg,var(--accent),var(--gold));flex:0 0 auto}
+.brand b{display:block;font-size:14.5px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:62vw}
+.brand small{display:block;font-size:11px;color:var(--muted);font-weight:600}
+.topbtn{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--card);
+  display:grid;place-items:center;font-size:17px;font-weight:800;color:var(--ink)}
+.storyrow{display:flex;gap:12px;overflow-x:auto;scrollbar-width:none;padding:8px 14px 6px;max-width:560px;margin:0 auto}
+.storyrow::-webkit-scrollbar{display:none}
+.story{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:4px;width:60px}
+.ring{position:relative;width:56px;height:56px;border-radius:50%;padding:2.5px;background:linear-gradient(140deg,var(--accent),var(--gold))}
+.ring img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;border:2px solid var(--bg);background:#333}
+.story.on .ring{background:var(--ink)}
+.story .ring .glyph{width:100%;height:100%;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:#fff;font-size:19px;border:2px solid var(--bg)}
+.story em{font-size:10.5px;font-weight:700;font-style:normal;color:var(--muted);white-space:nowrap}
+.story.on em{color:var(--ink)}
+.story small{font-size:9.5px;color:var(--muted);font-weight:600;margin-top:-3px}
+.chiprow{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 14px 9px;max-width:560px;margin:0 auto}
+.chiprow::-webkit-scrollbar{display:none}
+.chiprow[hidden]{display:none}
+.fchip{flex:0 0 auto;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);
+  font-size:12px;font-weight:700;color:var(--muted);white-space:nowrap}
+.fchip.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.nowline{padding:0 14px 8px;max-width:560px;margin:0 auto;font-size:12px;color:var(--muted);font-weight:600}
+.nowline b{color:var(--ink)}
+.nowline a{font-weight:800}
 
-/* ---------- hero stats ---------- */
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:22px}
-.stat{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:12px 10px}
-.stat b{display:block;font-family:var(--serif);font-size:30px;line-height:1;font-weight:600}
-.stat span{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#b7ada3}
+/* feed */
+main{max-width:560px;margin:0 auto;padding:2px 0 26px}
+.cover{position:relative;margin:10px 12px 18px;border-radius:26px;overflow:hidden;min-height:250px;
+  display:flex;align-items:flex-end;background:#1a1a1a center/cover no-repeat;box-shadow:var(--sh)}
+.cover .cimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cover:after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(0,0,0,.30) 0%,rgba(0,0,0,0) 26%,rgba(0,0,0,.12) 46%,rgba(0,0,0,.82) 100%)}
+.cbody{position:relative;z-index:2;padding:16px 16px 15px;color:#fff;width:100%}
+.kick{font-size:11px;letter-spacing:.2em;font-weight:800;color:#ffc98a;text-transform:uppercase}
+.cbody h2{font-size:29px;line-height:1.06;letter-spacing:-.015em;font-weight:800;margin:6px 0 8px;text-wrap:balance;text-shadow:0 2px 16px rgba(0,0,0,.45)}
+.cnote{font-size:13px;line-height:1.45;color:#ece5db;margin:0 0 10px;max-width:94%}
+.cnote button{color:#ffc98a;font-weight:800;font-size:13px;text-decoration:underline}
+.cpills{display:flex;gap:6px;flex-wrap:wrap}
+.cpill{font-size:10.5px;font-weight:800;letter-spacing:.03em;padding:5px 10px;border-radius:999px;
+  background:rgba(255,255,255,.17);border:1px solid rgba(255,255,255,.24);color:#fff;backdrop-filter:blur(8px)}
+.post{margin:0 12px 16px;background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:var(--sh)}
+.pmedia{position:relative;aspect-ratio:4/3;background:#1c1c1c}
+.pmedia img{width:100%;height:100%;object-fit:cover;display:block}
+.pmedia:after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(0,0,0,.30),rgba(0,0,0,0) 30%,rgba(0,0,0,0) 48%,rgba(0,0,0,.80))}
+.ptop{position:absolute;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;gap:8px;z-index:2}
+.chip{font-size:11px;font-weight:800;padding:5px 10px;border-radius:999px;background:rgba(14,12,10,.58);color:#fff;backdrop-filter:blur(8px);letter-spacing:.02em}
+.chip.cat{background:rgba(223,84,38,.92)}
+.pbot{position:absolute;left:13px;right:13px;bottom:11px;z-index:2;color:#fff}
+.pbot h3{margin:0;font-size:21px;line-height:1.15;font-weight:800;letter-spacing:-.01em;text-shadow:0 2px 14px rgba(0,0,0,.55)}
+.pbot .jp{font-size:11.5px;opacity:.82;margin-top:3px;font-weight:600}
+.prate{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.rtg{font-size:11px;font-weight:800;padding:4px 9px;border-radius:999px;background:#fff;color:#16130f}
+.rtg.gold{background:#ffd27a}
+.prow{display:flex;align-items:center;gap:6px;padding:10px 12px 0;flex-wrap:wrap}
+.rx{display:inline-flex;align-items:center;gap:4px;padding:6px 9px;border-radius:999px;font-size:12px;font-weight:800;
+  border:1px solid var(--line);color:var(--muted);line-height:1}
+.rx.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.rx span{font-size:11px}
+.sp{flex:1}
+.ico{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:15px;flex:0 0 auto;background:transparent}
+.pbody{padding:8px 14px 14px}
+.why{margin:4px 0 8px;font-size:14px;line-height:1.45}
+.why .tag{font-size:10px;letter-spacing:.15em;font-weight:800;color:var(--accent);margin-right:6px}
+.morebtn{font-size:12px;font-weight:800;color:var(--muted);text-decoration:underline;margin-left:4px}
+.callouts{display:flex;flex-direction:column;gap:6px;margin:8px 0}
+.callout{display:flex;gap:7px;font-size:12.5px;font-weight:700;line-height:1.35;padding:8px 11px;border-radius:14px;
+  background:#fff3ea;border:1px solid #f2d2bd;color:#7a3216}
+@media (prefers-color-scheme: dark){.callout{background:rgba(223,84,38,.14);border-color:rgba(223,84,38,.35);color:#ffb38f}}
+.det{border-top:1px dashed var(--line);margin-top:9px;padding-top:9px;font-size:13px;color:var(--muted);line-height:1.5}
+.det p{margin:0 0 8px}
+.det b{color:var(--ink)}
+.kv{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 8px}
+.kv span{font-size:11px;font-weight:700;background:var(--line);color:var(--ink);border-radius:8px;padding:3px 7px}
+.take{margin-top:10px;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:9px 11px;font-size:13px;line-height:1.4}
+.take b{display:block;font-size:9.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.take-input{width:100%;border:1px solid var(--accent);background:var(--bg);border-radius:14px;padding:9px 11px;
+  font:inherit;font-size:13px;color:var(--ink);resize:vertical;min-height:46px;display:block}
+.addtake{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;color:var(--muted);
+  margin-top:9px;padding:6px 11px;border:1px dashed var(--line);border-radius:999px}
+.daychat{margin:2px 12px 22px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:12px 13px}
+.daychat h4{margin:0 0 6px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:800}
+.daychat .take-input{border-color:var(--line);min-height:54px}
+.addstop{display:block;margin:0 12px 18px;width:calc(100% - 24px);padding:12px;border-radius:16px;border:1px dashed var(--line);
+  font-size:13px;font-weight:800;color:var(--muted)}
+.empty{margin:24px 12px;padding:22px;background:var(--card);border:1px solid var(--line);border-radius:20px;text-align:center;font-size:13.5px;color:var(--muted)}
+.empty b{display:block;font-size:17px;color:var(--ink);margin-bottom:4px}
+.editable{outline:1.5px dashed var(--accent);outline-offset:2px;border-radius:4px;padding:0 2px}
 
-/* ---------- key windows ---------- */
-.windows{margin-top:26px;display:grid;gap:9px}
-.win{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:start;
-  background:rgba(255,255,255,.06);border-left:2px solid var(--gold);border-radius:0 10px 10px 0;padding:10px 12px}
-.win .d{font-size:11px;font-weight:700;letter-spacing:.08em;color:#e8b04b;text-transform:uppercase;padding-top:2px}
-.win .l{font-weight:700;font-size:14px;margin:0 0 2px}
-.win .x{font-size:12.5px;color:#bdb4a9;margin:0;line-height:1.45}
+/* days grid */
+.dgrid{padding:10px 12px;display:grid;gap:12px}
+.dcard{position:relative;border-radius:22px;overflow:hidden;min-height:158px;display:flex;align-items:flex-end;
+  background:#1c1c1c center/cover no-repeat;color:#fff;text-align:left;width:100%;box-shadow:var(--sh)}
+.dcard img.di{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.dcard:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.18),rgba(0,0,0,0) 30%,rgba(0,0,0,.8))}
+.dnum{position:absolute;top:8px;left:14px;z-index:2;font-family:var(--serif);font-size:46px;font-weight:700;line-height:1;text-shadow:0 2px 18px rgba(0,0,0,.5)}
+.dbody{position:relative;z-index:2;padding:13px 14px 12px;width:100%}
+.dmeta{font-size:10.5px;letter-spacing:.16em;font-weight:800;color:#ffc98a;text-transform:uppercase}
+.dbody h3{margin:3px 0 5px;font-size:19px;line-height:1.14;font-weight:800;letter-spacing:-.01em;text-shadow:0 2px 12px rgba(0,0,0,.5)}
+.dtags{display:flex;gap:5px;flex-wrap:wrap}
+.dtag{font-size:10px;font-weight:800;padding:3px 8px;border-radius:999px;background:rgba(255,255,255,.2);backdrop-filter:blur(6px)}
 
-/* ---------- tips strip ---------- */
-.tips{margin-top:22px;border-top:1px solid rgba(255,255,255,.14);padding-top:16px}
-.tips li{font-size:12.5px;color:#c3bab0;margin:0 0 7px;line-height:1.5}
-.tips b{color:#f6f3ee}
-
-/* ---------- sticky control bar ---------- */
-.bar{background:transparent;border-bottom:1px solid var(--line);padding:10px 0 9px;margin-top:-1px}
-.bar .row{display:flex;align-items:center;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:1px}
-.bar .row::-webkit-scrollbar{display:none}
-.daytab{flex:0 0 auto;padding:7px 13px;border-radius:999px;border:1px solid var(--line);background:var(--card);
-  font-size:12.5px;font-weight:600;white-space:nowrap;color:var(--muted);transition:.16s}
-.daytab.on{background:var(--ink);border-color:var(--ink);color:var(--paper)}
-.daytab small{display:block;font-size:9.5px;font-weight:500;opacity:.62;letter-spacing:.04em}
-.pills{margin-top:9px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:1px}
-.pills::-webkit-scrollbar{display:none}
-.pill{flex:0 0 auto;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--card);
-  font-size:11.5px;font-weight:600;color:var(--muted);transition:.16s;display:flex;align-items:center;gap:5px}
-.pill .dot{width:6px;height:6px;border-radius:50%}
-.pill.on{color:#fff;border-color:transparent}
-.pill.on[data-c="all"]{background:var(--ink)}
-.pill.on[data-c="skiing"]{background:var(--ski)}
-.pill.on[data-c="onsen"]{background:var(--onsen)}
-.pill.on[data-c="food"]{background:var(--food)}
-.pill.on[data-c="shopping"]{background:var(--shop)}
-.pill.on[data-c="logistics"]{background:var(--logi)}
-
-/* ---------- day header ---------- */
-.dayhead{padding:26px 0 4px}
-.dayhead .n{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);font-weight:700}
-.dayhead h2{font-family:var(--serif);font-size:clamp(27px,6.4vw,38px);line-height:1.06;margin:6px 0 8px;font-weight:600}
-.dayhead .meta{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
-.tag{font-size:11px;font-weight:600;padding:3px 9px;border-radius:999px;background:#ece7de;color:var(--muted)}
-.tag.dark{background:var(--ink);color:var(--paper)}
-.daynote{font-size:13px;color:var(--muted);margin:10px 0 0;padding-left:11px;border-left:2px solid var(--accent-soft);font-style:italic}
-
-/* ---------- timeline ---------- */
-.tl{position:relative;padding-left:26px;margin-top:6px}
-.tl:before{content:"";position:absolute;left:6px;top:6px;bottom:6px;width:2px;background:var(--line)}
-.stop{position:relative;padding:14px 0 4px}
-.stop:before{content:"";position:absolute;left:-24px;top:19px;width:9px;height:9px;border-radius:50%;
-  background:var(--paper);border:2px solid var(--accent)}
-.stop.cat-skiing:before{border-color:var(--ski)}
-.stop.cat-onsen:before{border-color:var(--onsen)}
-.stop.cat-food:before{border-color:var(--food)}
-.stop.cat-shopping:before{border-color:var(--shop)}
-.stop.cat-logistics:before{border-color:var(--logi)}
-.cat-wife:before{border-color:var(--wife)}
-.stoptime{font-size:12px;font-weight:700;color:var(--accent);letter-spacing:.04em;font-variant-numeric:tabular-nums}
-.stop.cat-skiing .stoptime{color:var(--ski)}
-.stop.cat-onsen .stoptime{color:var(--onsen)}
-.stop.cat-food .stoptime{color:var(--food)}
-.stop.cat-shopping .stoptime{color:var(--shop)}
-.stop.cat-logistics .stoptime{color:var(--logi)}
-.cat-wife .stoptime{color:var(--wife)}
-.stopname{font-size:17px;font-weight:700;margin:2px 0 2px;letter-spacing:-.01em}
-.stopjp{font-size:12px;color:var(--muted);margin-bottom:8px}
-
-/* ---------- card ---------- */
-.card.flashme{animation:flashme 1.6s ease}
-@keyframes flashme{0%,100%{box-shadow:var(--sh)}20%{box-shadow:0 0 0 4px var(--gold),0 8px 24px -12px rgba(20,18,16,.18)}}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--sh);margin:8px 0 12px}
-.photo{position:relative;aspect-ratio:16/9;background:#e8e2d8;overflow:hidden}
-.photo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
-.photo:hover img{transform:scale(1.04)}
-.photo .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
-  font-family:var(--serif);font-size:19px;color:#8d8377;padding:12px;text-align:center}
-.credit{position:absolute;right:6px;bottom:6px;font-size:9px;background:rgba(0,0,0,.55);color:#fff;
-  padding:2px 7px;border-radius:5px;letter-spacing:.03em;backdrop-filter:blur(4px);max-width:70%;
-  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.credit a{color:#fff}
-
-.badges{display:flex;flex-wrap:wrap;gap:5px;padding:11px 13px 0}
-.bd{font-size:10.5px;font-weight:700;letter-spacing:.03em;padding:3px 8px;border-radius:6px;
-  background:#f0ece4;color:var(--muted);display:flex;align-items:center;gap:4px}
-.bd.drive{background:#e6ede5;color:var(--logi)}
-.bd.kid{background:#e8eef5;color:var(--ski)}
-.bd.tab{background:#f5e7de;color:var(--food)}
-.bd.hrs{background:#efeaf4;color:var(--shop)}
-.bd.tier{background:#f3ecd9;color:var(--gold)}
-.bd.warn{background:#fde8e0;color:var(--accent)}
-.bd .stars{color:#c98a1b;letter-spacing:-1px}
-.bd .filled{color:#3d8f5f}
-
-.body{padding:9px 13px 13px}
-.why{font-size:13.5px;margin:0 0 9px}
-.why b{color:var(--accent)}
-.tip{background:#faf6ef;border-left:2px solid var(--gold);border-radius:0 8px 8px 0;padding:8px 11px;font-size:12.5px;color:#5c544a;margin:0 0 10px}
-.tip.park{background:#f0f5f2;border-left-color:var(--logi);color:#2b4733}
-.tip b{color:var(--ink)}
-.hours{font-size:12px;color:var(--muted);margin:0 0 10px;display:flex;gap:7px;align-items:flex-start}
-.hours b{color:var(--ink);flex:0 0 auto}
-.flags{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 10px}
-.fl{font-size:10.5px;font-weight:700;color:var(--accent);background:var(--accent-soft);padding:3px 8px;border-radius:6px}
-.acts{display:flex;gap:7px;flex-wrap:wrap}
-.act{font-size:12px;font-weight:600;padding:7px 12px;border-radius:8px;border:1px solid var(--line);
-  background:var(--card);color:var(--ink);display:inline-flex;align-items:center;gap:5px}
-.act.maps{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-.act:active{transform:translateY(1px)}
-
-
-/* ---------- iOS-native behaviours ---------- */
-
-/* ---------- trailer player ---------- */
-.veil{position:fixed;inset:0;background:rgba(6,8,12,.72);backdrop-filter:blur(8px);z-index:80;
-  display:flex;align-items:center;justify-content:center;padding:20px}
-.veil[hidden]{display:none}
-.trailer{position:relative;width:min(420px,92vw);background:#0b0d12;border-radius:18px;padding:14px;
-  box-shadow:0 30px 80px -20px rgba(0,0,0,.85)}
-.trailer video{width:100%;border-radius:12px;display:block;background:#000}
-.trailer .xbtn{position:absolute;top:-12px;right:-12px;width:34px;height:34px;border-radius:50%;
-  border:none;background:#f2efe9;color:#12100e;font-size:15px;cursor:pointer;box-shadow:0 6px 18px -4px rgba(0,0,0,.6)}
-.tcap{text-align:center;font-size:12px;color:#9aa3ae;margin-top:10px;letter-spacing:.4px}
-.hero-play{display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:9px 16px;
-  border:1px solid rgba(255,122,82,.55);border-radius:999px;background:rgba(255,122,82,.12);
-  color:#ffb28a;font-size:12.5px;font-weight:600;letter-spacing:.4px;cursor:pointer;
-  -webkit-tap-highlight-color:transparent}
-.hero-play:active{transform:scale(.95)}
-
-
-/* paid hero photo band behind the masthead */
-.mast{position:relative;overflow:hidden}
-.mast::before{content:'';position:absolute;inset:0;
-  background:url('media/hero-banner.png') center 30%/cover no-repeat;
-  opacity:.30;filter:saturate(.9)}
-.mast::after{content:'';position:absolute;inset:0;
-  background:linear-gradient(180deg,rgba(13,16,22,.35) 0%,rgba(13,16,22,.72) 55%,var(--paper) 100%)}
-.mast .wrap{position:relative;z-index:2}
-@media (prefers-color-scheme: dark){
-  .mast::before{opacity:.22}
-  .mast::after{background:linear-gradient(180deg,rgba(10,12,17,.5) 0%,rgba(10,12,17,.8) 55%,#0d0f14 100%)}
-}
-
-/* notch + home indicator clearance */
-:root{--safe-t:env(safe-area-inset-top,0px);--safe-b:env(safe-area-inset-bottom,0px);
-  --safe-l:env(safe-area-inset-left,0px);--safe-r:env(safe-area-inset-right,0px)}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:hidden}
-body{overscroll-behavior-y:none;padding-left:var(--safe-l);padding-right:var(--safe-r)}
-.mast{padding-top:calc(34px + var(--safe-t))}
-.bar{padding-top:calc(10px + var(--safe-t))}
-
-main.wrap,#climate-mount{padding-bottom:calc(120px + var(--safe-b))}
-/* no blue tap flash, no accidental text selection on a control */
-button,.pill,.daytab,.act{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-/* pressed state that feels like iOS */
-.pill,.daytab,.act,.pill:active,.daytab:active,.act:active,/* dark mode - a proper inversion, not just a filter */
-@media (prefers-color-scheme: dark){
-  :root{--paper:#0d0f14;--card:#161a22;--ink:#f2efe9;--muted:#9aa3ae;--line:#252b36;
-    --accent:#ff7a52;--accent-soft:#3a1f18;--gold:#e0b44a}
-  .mast{background:#0a0c11}
-  .tag{background:#1b2029;color:var(--muted)}
-  .bd{background:#1b2029;color:var(--muted)}
-  .bd.drive{background:#16281d;color:#79b98f}
-  .bd.kid{background:#16222f;color:#7fa8d6}
-  .bd.tab{background:#2a1c14;color:#d99b6a}
-  .bd.hrs{background:#211a2b;color:#a98fd0}
-  .bd.tier{background:#241f12;color:#d9b45c}
-  .bd.wife{background:#3a1526;color:#f0a3c0}
-  .bd.warn{background:#2e1a14;color:#ff8a63}
-  .fl{background:#2e1a14;color:#ff8a63}
-  .tip{background:#151922;border-left-color:var(--gold);color:#b9c0c9}
-  .tip.park{background:#131c17;border-left-color:var(--logi);color:#a8c5b2}
-  .tip b{color:var(--ink)}
-  .daynote{color:var(--muted);border-left-color:var(--accent)}
-  .stat{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.1)}
-  .stat span{color:#8b939e}
-  .win{background:rgba(255,255,255,.04);border-left-color:var(--gold)}
-  .win .x{color:#8b939e}
-  .win .d{color:var(--gold)}
-  .tips li{color:#8b939e}
-  .tips b{color:var(--paper)}
-  .ck .bx{border-color:#3a4250}
-  .pbar{background:#1b2029}
-  .cbox .cd,.cbox .cl{color:var(--muted)}
-  .cbox .cs{color:#7fa8d6}
-  .ck .ct{color:var(--ink)}
-  .ck .cd{color:var(--muted)}
-  .cathead{color:var(--accent);border-top-color:var(--accent-soft)}
-  .bnote{color:var(--muted)}
-  .totalbox{background:#12161d}
-  .panel{background:#0d0f14}
-  .grab{background:#2a313d}
-  .xbtn{background:#1b2029;color:var(--muted)}
-  .cbtn{background:var(--card)}
-  .cbtn.on{background:#f2efe9;color:#0d0f14;border-color:#f2efe9}
-  .install{background:#12161d}
-  .install .ix{background:rgba(255,255,255,.1)}
-  .step{background:var(--card)}
-}
-/* respect the iOS Reduce Motion setting */
-@media (prefers-reduced-motion: reduce){
-  *{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
-  html{scroll-behavior:auto}
-  .photo:hover img{transform:none}
-}
-/* the share sheet button */
-.share{background:#0f7b4f;color:#fff}
-
-/* ---------- now / next surface ---------- */
-.nowcard{background:linear-gradient(160deg,#1d1a16,#2a211a);color:var(--paper);
-  padding:13px 15px 14px;margin:0 0 10px;border-radius:14px;
-  box-shadow:0 10px 30px -14px rgba(0,0,0,.5)}
-.nowcard .nc-top{display:flex;align-items:baseline;gap:8px;margin-bottom:6px}
-.nowcard .nc-lbl{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#c9a227;font-weight:700}
-.nowcard .nc-when{font-size:11px;color:#b7ada3;margin-left:auto;font-variant-numeric:tabular-nums;text-align:right}
-.nowcard .nc-name{font-family:var(--serif);font-size:23px;line-height:1.1;margin:0 0 3px}
-.nowcard .nc-meta{font-size:12px;color:#c3bab0;margin:0}
-.nowcard .nc-meta b{color:#f6f3ee}
-.nowcard.idle .nc-name{font-size:19px;color:#c3bab0}
-.nowcard .nc-bar{height:3px;background:rgba(255,255,255,.14);border-radius:3px;margin-top:10px;overflow:hidden}
-.nowcard .nc-bar i{display:block;height:100%;background:#c9a227;border-radius:3px}
-.nc-jump{display:inline-block;margin-top:9px;font-size:12px;font-weight:700;color:#c9a227;
-  text-decoration:none;border-bottom:1px solid rgba(201,162,39,.4)}
-
-/* ---------- offline badge ---------- */
-.offline{position:fixed;left:12px;top:12px;z-index:70;background:#c1440e;color:#fff;font-size:11px;
-  font-weight:700;padding:6px 11px;border-radius:999px;display:none;align-items:center;gap:6px;
-  box-shadow:0 6px 18px -6px rgba(0,0,0,.4)}
-.offline.show{display:flex}
-
-/* ---------- install hint ---------- */
-.install{background:#141210;color:var(--paper);
-  border-radius:14px;padding:13px 15px;display:none;margin:14px 16px 0}
-.install.show{display:block}
-.install .ih{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#c9a227;font-weight:700}
-.install p{margin:5px 0 10px;font-size:13px;line-height:1.45;color:#e8e4dc}
-.install .ib{background:#c9a227;color:#141210;border:0;padding:9px 14px;border-radius:9px;font-size:13px;font-weight:700;margin-right:8px}
-.install .ix{background:rgba(255,255,255,.14);color:var(--paper);padding:9px 14px;border-radius:9px;font-size:13px;font-weight:600}
-
-/* ---------- climate strip ---------- */
-.climate{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:12px 0 4px;padding-bottom:2px}
-.climate::-webkit-scrollbar{display:none}
-.cbox{flex:0 0 auto;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 12px;
-  text-align:center;min-width:92px}
-.cbox .cd{font-size:10px;color:var(--muted);letter-spacing:.08em;font-weight:700}
-.cbox .ct{font-family:var(--serif);font-size:21px;line-height:1.15;margin:2px 0}
-.cbox .cs{font-size:10.5px;color:var(--ski);font-weight:700}
-.cbox .cl{font-size:10px;color:var(--muted);margin-top:2px}
-.card.flashme{animation:flashme 1.6s ease}
-@keyframes flashme{0%,100%{box-shadow:var(--sh)}20%{box-shadow:0 0 0 4px var(--gold),0 8px 24px -12px rgba(20,18,16,.18)}}
-
-/* ---------- print ---------- */
-@media print{
-  .dock,.install,.offline,.mast .windows,.mast .tips{display:none!important}
-  body{background:#fff;font-size:11pt}
-  .mast{background:#fff;color:#000;padding:0 0 8pt;border-bottom:2pt solid #000}
-  .mast h1{color:#000;font-size:24pt}
-  .mast .sub,.mast .kicker,.mast .familyline{color:#555}
-  .stat{border:1px solid #ccc;background:#fff}
-  .stat b{color:#000}.stat span{color:#666}
-  .wrap{max-width:100%;padding:0}
-  .card{break-inside:avoid;box-shadow:none;border:1px solid #ddd}
-  .photo{aspect-ratio:16/7}
-  .dayhead{break-after:avoid}
-  .dayhead h2{font-size:15pt}
-  .stop{break-inside:avoid}
-  .stopname{font-size:11pt}
-  .tip,.bd,.fl,.flags{break-inside:avoid}
-  a[href^="http"]::after{content:" (" attr(href) ")";font-size:7pt;color:#666;word-break:break-all}
-  .acts .act.maps{background:#fff;color:#000;border-color:#000}
-}
-
-/* ---------- drawers ---------- */
-.sheet{position:fixed;inset:0;z-index:80;display:none}
-.sheet.open{display:block}
-.scrim{position:absolute;inset:0;background:rgba(20,18,16,.5);backdrop-filter:blur(3px)}
-.panel{position:absolute;left:0;right:0;bottom:0;max-height:88vh;overflow-y:auto;background:var(--paper);
-  border-radius:22px 22px 0 0;padding:8px 18px 30px;box-shadow:0 -14px 40px -12px rgba(0,0,0,.4)}
-
-/* ---------- inline budget + checklist sections (were drawers) ---------- */
-.sheet.inline{position:static;display:block;inset:auto;z-index:auto;margin:26px 0 0}
-.sheet.inline .panel{position:static;max-width:820px;margin:0 auto;max-height:none;overflow:visible;
-  background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px 18px 22px;
-  box-shadow:var(--sh)}
-.sheet.inline .grab,.sheet.inline .xbtn,.sheet.inline .scrim{display:none}
-.sheet.inline h3{font-family:var(--serif);font-size:24px;margin:0 0 6px}
-
-.grab{width:38px;height:4px;border-radius:4px;background:#d5cec3;margin:8px auto 14px}
-.panel h3{font-family:var(--serif);font-size:27px;margin:0 0 3px;font-weight:600}
-.panel .lede{font-size:12.5px;color:var(--muted);margin:0 0 16px}
-.xbtn{position:absolute;top:16px;right:18px;width:32px;height:32px;border-radius:50%;background:#e8e2d8;
-  display:flex;align-items:center;justify-content:center;font-size:17px;color:var(--muted)}
-
-/* ---------- budget ---------- */
-.curbar{display:flex;gap:6px;margin-bottom:14px}
-.cbtn{flex:1;padding:9px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-weight:700;font-size:13px}
-.cbtn.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-.totalbox{background:var(--ink);color:var(--paper);border-radius:14px;padding:18px;margin-bottom:6px}
-.totalbox .lbl{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:#b7ada3}
-.totalbox .big{font-family:var(--serif);font-size:42px;line-height:1.05;margin:4px 0 2px}
-.totalbox .sub{font-size:12px;color:#b7ada3}
-.bline{display:grid;grid-template-columns:1fr auto;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px}
-.bline:last-child{border-bottom:0}
-.bline .ci{font-size:9.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);display:block}
-.bline .nm{font-weight:600;margin-top:1px}
-.bline .qt{font-size:11px;color:var(--muted)}
-.bline .amt{text-align:right;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
-.bline .amt span{display:block;font-weight:500;font-size:10.5px;color:var(--muted)}
-.cathead{font-size:10.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);
-  margin:18px 0 2px;padding-top:6px;border-top:2px solid var(--accent-soft)}
-.bnote{font-size:11.5px;color:var(--muted);margin:2px 0 8px;line-height:1.45}
-
-/* ---------- checklist ---------- */
-.cgroup{margin-bottom:18px}
-.cgroup h4{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
-  margin:0 0 8px;padding-bottom:6px;border-bottom:1px solid var(--line)}
-.ck{display:grid;grid-template-columns:22px 1fr;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);align-items:start}
-.ck:last-child{border-bottom:0}
-.ck .bx{width:21px;height:21px;border-radius:6px;border:2px solid #cdc5b8;display:flex;align-items:center;
-  justify-content:center;font-size:12px;color:transparent;transition:.14s;margin-top:1px}
-.ck.done .bx{background:#3d8f5f;border-color:#3d8f5f;color:#fff}
-.ck .ct{font-size:13.5px;font-weight:600;cursor:pointer}
+/* panels */
+.panel{margin:12px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:15px;box-shadow:var(--sh)}
+.panel h3{margin:0 0 4px;font-size:21px;font-weight:800;letter-spacing:-.015em}
+.lede{font-size:12.5px;color:var(--muted);margin:0 0 12px;line-height:1.45}
+.curbar{display:flex;gap:6px;margin:0 0 12px}
+.cbtn{padding:6px 14px;border-radius:999px;border:1px solid var(--line);font-size:12px;font-weight:800;color:var(--muted)}
+.cbtn.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.totalbox{background:var(--ink);color:var(--bg);border-radius:18px;padding:14px 15px;margin-bottom:12px}
+.totalbox .lbl{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;opacity:.65;font-weight:800}
+.totalbox .big{font-family:var(--serif);font-size:40px;line-height:1.05;font-weight:700;margin:2px 0}
+.totalbox .sub{font-size:12px;opacity:.75;font-weight:600}
+.cathead{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:800;margin:14px 0 4px;padding-top:10px;border-top:1px solid var(--line)}
+.bline{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--line);font-size:13px}
+.bline .nm{font-weight:700}
+.bline .qt{display:block;font-size:11px;color:var(--muted);font-weight:600}
+.bline .amt{white-space:nowrap;font-weight:800;text-align:right}
+.bline .amt span{display:block;font-size:10.5px;color:var(--muted);font-weight:600}
+.bnote{font-size:11.5px;color:var(--muted);line-height:1.5}
+.prog{margin:8px 0 12px}
+.prog .pl{display:flex;justify-content:space-between;font-size:12px;font-weight:800;margin-bottom:5px}
+.pbar{height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.pbar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--gold));border-radius:99px;transition:width .25s}
+.cgroup h4{margin:14px 0 6px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:800}
+.ck{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.ck .bx{flex:0 0 auto;width:22px;height:22px;border-radius:8px;border:1.5px solid var(--line);display:grid;place-items:center;font-size:13px;color:transparent;margin-top:1px}
+.ck.done .bx{background:var(--green);border-color:var(--green);color:#fff}
 .ck.done .ct{text-decoration:line-through;color:var(--muted)}
-.ck .cd{font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.45}
-.crit{font-size:9.5px;font-weight:800;color:var(--accent);background:var(--accent-soft);padding:2px 6px;
-  border-radius:5px;margin-left:6px;vertical-align:1px}
-.prog{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:16px}
-.prog .pl{display:flex;justify-content:space-between;font-size:12px;font-weight:700;margin-bottom:7px}
-.pbar{height:7px;border-radius:5px;background:#e8e2d8;overflow:hidden}
-.pbar i{display:block;height:100%;background:linear-gradient(90deg,#3d8f5f,#7fb894);border-radius:5px;transition:width .3s}
+.ck .ct{font-size:13.5px;font-weight:700;line-height:1.35}
+.ck .cd{font-size:11.5px;color:var(--muted);margin-top:2px;line-height:1.4}
+.crit{display:inline-block;margin-left:6px;font-size:9.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:var(--accent);color:#fff;padding:2px 6px;border-radius:6px;vertical-align:1px}
+.climate{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin-top:8px}
+.cbox{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:9px 10px}
+.cbox .cd{font-size:10px;font-weight:800;color:var(--muted);letter-spacing:.03em}
+.cbox .ct{font-family:var(--serif);font-size:26px;font-weight:700;line-height:1.1}
+.cbox .cl{font-size:11px;color:var(--muted);font-weight:600}
+.cbox .cs{font-size:10px;color:var(--muted);margin-top:2px}
+.win{display:grid;grid-template-columns:54px 1fr;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+.win .d{font-size:10.5px;font-weight:800;letter-spacing:.08em;color:var(--accent);text-transform:uppercase;padding-top:2px}
+.win .l{font-weight:800;font-size:13.5px;margin:0 0 1px}
+.win .x{font-size:12px;color:var(--muted);margin:0;line-height:1.42}
+.tips{padding-left:18px;margin:6px 0 0}
+.tips li{font-size:12.5px;color:var(--muted);margin:0 0 7px;line-height:1.45}
+.tips b{color:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:4px 0 10px}
+.stat{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px 8px}
+.stat b{display:block;font-family:var(--serif);font-size:26px;line-height:1;font-weight:700}
+.stat span{font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:800}
+.mbtn{display:flex;align-items:center;gap:8px;width:100%;padding:11px 13px;border-radius:14px;border:1px solid var(--line);
+  font-size:13.5px;font-weight:800;margin-top:8px;background:var(--bg);text-align:left}
+.mbtn.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.mbtn.danger{color:#b8351b}
+.mbtn.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+textarea.imp{width:100%;border:1px solid var(--line);border-radius:12px;padding:9px 11px;font:inherit;font-size:12px;background:var(--bg);color:var(--ink);min-height:64px;margin-top:8px}
+.credit{font-size:11px;color:var(--muted);line-height:1.5;padding:4px 2px 0}
 
-.empty{text-align:center;padding:60px 20px;color:var(--muted)}
-.empty .big{font-family:var(--serif);font-size:30px;color:var(--ink);margin:0 0 8px}
+/* dock */
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:40;border-top:1px solid var(--line);
+  background:color-mix(in srgb,var(--bg) 88%,transparent);
+  -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);padding:5px 6px calc(5px + var(--safe-b))}
+.dockin{max-width:560px;margin:0 auto;display:flex}
+.dbtn{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10px;font-weight:800;color:var(--muted);padding:5px 0 4px;border-radius:14px}
+.dbtn b{font-size:19px;line-height:1.1}
+.dbtn.on{color:var(--accent)}
 
-/* ---------- footer ---------- */
-.foot{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);font-size:11.5px;color:var(--muted);line-height:1.6}
-.foot a{color:var(--accent)}
-.foot b{color:var(--ink)}
+/* veils */
+.veil{position:fixed;inset:0;z-index:80;background:rgba(8,8,10,.62);display:flex;align-items:flex-end;justify-content:center}
+.veil[hidden]{display:none}
+.sheet{background:var(--card);width:100%;max-width:560px;max-height:88vh;overflow:auto;border-radius:26px 26px 0 0;
+  padding:16px 16px calc(20px + var(--safe-b));position:relative}
+.sheet h3{margin:0 0 4px;font-size:21px;font-weight:800}
+.sm-x{position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:50%;background:var(--bg);
+  border:1px solid var(--line);font-size:15px;font-weight:800;display:grid;place-items:center}
+.veil.trailer{align-items:center}
+.trailer{position:relative;width:min(94vw,560px)}
+.trailer video{width:100%;border-radius:18px;background:#000;display:block}
+.tcap{color:#ddd;font-size:12px;text-align:center;margin-top:8px}
 
-@media (max-width:560px){
-  .stats{grid-template-columns:repeat(2,1fr)}
-  .win{grid-template-columns:1fr;gap:3px}
-  .win .d{font-size:10px}
-  .stopname{font-size:16px}
-  .panel{max-height:92vh;padding:8px 14px 26px}
-      .totalbox .big{font-size:36px}
+.install{position:fixed;left:12px;right:12px;bottom:calc(78px + var(--safe-b));z-index:70;max-width:536px;margin:0 auto;
+  background:var(--card);border:1px solid var(--line);border-radius:20px;padding:13px 14px;box-shadow:0 18px 40px -18px rgba(0,0,0,.55);display:none}
+.install.show{display:block}
+.install .ih{font-weight:800;font-size:14px;margin-bottom:2px}
+.install p{font-size:12.5px;color:var(--muted);margin:0 0 10px;line-height:1.45}
+.install .ib{padding:8px 14px;border-radius:999px;background:var(--ink);color:var(--bg);font-size:12.5px;font-weight:800;margin-right:8px}
+.install .ix{font-size:12.5px;font-weight:700;color:var(--muted);padding:8px 6px}
+.flashme{animation:flash 1.5s ease}
+@keyframes flash{0%,100%{box-shadow:var(--sh)}30%{box-shadow:0 0 0 3px var(--accent)}}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+@media (min-width:620px){
+  body{background:radial-gradient(1200px 600px at 50% -100px,color-mix(in srgb,var(--accent) 9%,var(--bg)),var(--bg))}
 }
-@media (min-width:700px){
-  .photo{aspect-ratio:21/9}
-}
-/* ---------- Apple HIG: 44pt minimum touch targets ---------- */
-.pill,.daytab,.act,.cbtn,.hero-play{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
-.pill,.daytab{padding-top:0;padding-bottom:0}
-.act{padding-top:0;padding-bottom:0}
-.cbtn{min-height:44px}
-.hero-play{min-height:44px}
-.nc-jump{min-height:44px;display:inline-flex;align-items:center}
-.credit a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px;line-height:12px}
-.xbtn,.trailer .xbtn{width:44px;height:44px}
-.install .ib,.install .ix{min-height:44px;display:inline-flex;align-items:center}
-.ck{min-height:44px}
-
-/* ---------- edit mode & sharing UI ---------- */
-.editbar{margin-top:9px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.ebtn{flex:0 0 auto;min-height:38px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);
-  background:var(--card);color:var(--ink);font-size:12px;font-weight:600;cursor:pointer;
-  display:inline-flex;align-items:center;gap:5px;transition:.16s}
-.ebtn.on{background:var(--accent);border-color:var(--accent);color:#fff}
-.ebtn.danger{color:var(--accent)}
-.ebtn:active{transform:scale(.97)}
-
-.editable{outline:1.5px dashed var(--accent-soft);outline-offset:2px;border-radius:4px;cursor:text;
-  transition:background .15s,outline-color .15s}
-.editable:hover{background:rgba(193,68,14,.05);outline-color:var(--accent)}
-.editable:focus{outline:2px solid var(--accent);background:rgba(193,68,14,.07)}
-
-.react-row{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
-.react-chip{min-height:34px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);
-  background:var(--paper);color:var(--muted);font-size:11.5px;font-weight:600;cursor:pointer;
-  display:inline-flex;align-items:center;gap:4px;transition:.14s}
-.react-chip.on{background:var(--ink);border-color:var(--ink);color:var(--paper)}
-.react-badges{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 9px}
-.react-badge{font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;background:#f0ece4;color:var(--ink)}
-
-.day-notes-box{margin:14px 0 6px;padding:12px 13px;background:var(--card);border:1px solid var(--line);border-radius:12px}
-.day-notes-lbl{display:block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
-  color:var(--accent);margin-bottom:6px}
-.day-notes-input{width:100%;min-height:68px;box-sizing:border-box;padding:9px 10px;border-radius:8px;
-  border:1px solid var(--line);background:var(--paper);color:var(--ink);font-family:inherit;font-size:13px;
-  line-height:1.45;resize:vertical}
-.day-notes-input:focus{outline:2px solid var(--accent);border-color:transparent}
-.day-notes-view{margin:12px 0 4px;padding:10px 12px;background:#faf6ef;border-left:3px solid var(--accent);
-  border-radius:0 10px 10px 0;font-size:12.5px;color:var(--ink);white-space:pre-wrap}
-.day-notes-view b{display:block;font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);margin-bottom:3px}
-
-.add-stop-btn{margin:12px 0 4px;width:100%;min-height:44px;padding:10px 14px;border-radius:12px;
-  border:1.5px dashed var(--accent);background:transparent;color:var(--accent);font-size:13px;font-weight:700;
-  cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px}
-.add-stop-btn:hover{background:rgba(193,68,14,.06)}
-.act.del-stop{border-color:#e6b8ad;color:#b83214;background:#fff5f2}
-
-.share-modal{position:relative;width:min(460px,94vw);max-height:90vh;overflow-y:auto;background:var(--card);
-  color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:20px 18px 22px;
-  box-shadow:0 30px 80px -20px rgba(0,0,0,.65)}
-.share-modal h3{font-family:var(--serif);font-size:24px;margin:0 0 4px}
-.share-modal .sm-sub{font-size:12.5px;color:var(--muted);margin:0 0 16px}
-.share-modal .sm-x{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;
-  border:0;background:#e8e2d8;color:var(--ink);font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center}
-.share-modal .sm-actions{display:grid;gap:9px;margin-bottom:16px}
-.share-modal .sm-btn{min-height:44px;padding:10px 14px;border-radius:10px;border:1px solid var(--line);
-  background:var(--paper);color:var(--ink);font-size:13px;font-weight:700;cursor:pointer;
-  display:flex;align-items:center;justify-content:center;gap:8px}
-.share-modal .sm-btn.primary{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-.share-modal .sm-sep{border-top:1px solid var(--line);padding-top:14px;margin-top:4px}
-.share-modal label{display:block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
-  color:var(--muted);margin-bottom:6px}
-.share-modal textarea{width:100%;min-height:76px;box-sizing:border-box;padding:9px 10px;border-radius:9px;
-  border:1px solid var(--line);background:var(--paper);color:var(--ink);font-family:monospace;font-size:12px;resize:vertical}
-.share-modal .sm-row{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;align-items:center}
-.share-modal input[type="file"]{font-size:12px;color:var(--muted);max-width:100%}
-
-@media (prefers-color-scheme: dark){
-  .react-badge{background:#1b2029;color:var(--ink)}
-  .day-notes-view{background:#151922;color:var(--ink)}
-  .act.del-stop{background:#2e1a14;border-color:#5c2a1e;color:#ff8a63}
-  .share-modal .sm-x{background:#1b2029;color:var(--muted)}
+@media print{
+  .dock,.install,.offline,.top,.prow,.addtake,.daychat{display:none!important}
+  .post,.cover{break-inside:avoid;box-shadow:none;border:1pt solid #999}
+  body{background:#fff;color:#000;padding:0}
+  .pbot,.kick,.cbody{color:#000} .pmedia img,.cover .cimg{display:none}
+  .pmedia,.cover{min-height:0;aspect-ratio:auto}
+  .det{display:block!important}
 }
 </style>
 </head>
 <body>
 
-<div class="offline" id="offline-badge">📡 Offline - showing saved trip</div>
+<div class="offline" id="offline-badge">📡 Offline — showing saved trip</div>
 
-<header class="mast">
-  <div class="wrap">
-    <div class="kicker" id="m-kicker">Family Itinerary · 27 March – 5 April 2027</div>
-    <h1 id="m-title">Taipei · Furano · <em>Sapporo</em></h1>
-    <p class="sub" id="m-sub">One Saturday, two islands, five people</p>
-    <button class="hero-play" id="hero-play">▶&nbsp; 34-second trip trailer</button>
-    <div class="familyline" id="m-family"></div>
-    <div class="stats" id="m-stats"></div>
-    <div class="windows" id="m-windows"></div>
-    <div class="tips"><ul id="m-tips"></ul></div>
+<header class="top">
+  <div class="brandrow">
+    <div class="brand">
+      <span class="logo">✈</span>
+      <div><b id="trip-title">Taipei · Furano · Sapporo</b><small id="trip-sub">27 Mar – 5 Apr 2027 · 5 of us</small></div>
+    </div>
+    <button class="topbtn" data-act="more" aria-label="More options">⋯</button>
   </div>
+  <div class="storyrow" id="storyrow"></div>
+  <div class="chiprow" id="chiprow"></div>
+  <div class="nowline" id="nowcard"></div>
 </header>
 
-<div class="wrap nowwrap">
-  <div class="nowcard idle" id="nowcard"></div>
-</div>
+<main id="main"></main>
 
-<div class="bar">
-  <div class="wrap">
-    <div class="row" id="daytabs"></div>
-    <div class="pills" id="pills"></div>
-    <div class="editbar" id="editbar">
-      <button type="button" class="ebtn" id="edit-toggle" aria-pressed="false">✏️ Edit Mode</button>
-      <button type="button" class="ebtn" id="share-modal-open">📤 Share / Export</button>
-      <button type="button" class="ebtn danger" id="reset-btn">🔄 Reset</button>
-    </div>
+<nav class="dock" aria-label="Sections">
+  <div class="dockin" id="dock">
+    <button class="dbtn on" data-act="tab" data-tab="feed"><b>📸</b>Feed</button>
+    <button class="dbtn" data-act="tab" data-tab="days"><b>🗓️</b>Days</button>
+    <button class="dbtn" data-act="tab" data-tab="cost"><b>💴</b>Cost</button>
+    <button class="dbtn" data-act="tab" data-tab="prep"><b>✅</b>Prep</button>
   </div>
-</div>
+</nav>
 
 <div class="install" id="install-card">
   <div class="ih">Add to your home screen</div>
@@ -536,511 +288,378 @@ button,.pill,.daytab,.act{-webkit-user-select:none;user-select:none;-webkit-touc
   <button class="ix" id="install-no">Not now</button>
 </div>
 
-<div class="wrap" id="climate-mount"></div>
-
-<main class="wrap" id="main"></main>
-
-
-
-<section class="sheet inline" id="budget-sheet">
-  <div class="panel">
-    <h3>Trip cost</h3>
-    <p class="lede" id="b-lede"></p>
-    <div class="curbar">
-      <button class="cbtn on" data-cur="hkd">HKD</button>
-      <button class="cbtn" data-cur="jpy">JPY</button>
-    </div>
-    <div class="totalbox">
-      <div class="lbl">Estimated total, family of 5</div>
-      <div class="big" id="b-total">—</div>
-      <div class="sub" id="b-sub"></div>
-    </div>
-    <div id="b-lines"></div>
-    <p class="bnote" style="margin-top:18px" id="b-foot"></p>
+<div class="veil" id="more-veil" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sm-title">
+    <button type="button" class="sm-x" data-act="close-more" aria-label="Close">✕</button>
+    <h3 id="sm-title">Trip controls</h3>
+    <p class="lede">Votes, takes and notes save on this phone and travel inside the share link. Reset puts the shipped plan back.</p>
+    <div class="stats" id="m-stats"></div>
+    <button type="button" class="mbtn" id="edit-toggle" aria-pressed="false">✏️ Edit the itinerary</button>
+    <button type="button" class="mbtn primary" data-act="copy-link">🔗 Copy shareable link</button>
+    <button type="button" class="mbtn" data-act="download-json">💾 Download JSON backup</button>
+    <button type="button" class="mbtn danger" id="reset-btn">🔄 Reset to default</button>
+    <label class="lede" for="import-input" style="display:block;margin-top:14px;font-weight:800;color:var(--ink)">Import a link or backup</label>
+    <textarea class="imp" id="import-input" placeholder="Paste a #shared=… link or JSON backup here"></textarea>
+    <button type="button" class="mbtn" id="import-apply-btn">⬆️ Import</button>
+    <input type="file" id="import-file" accept=".json,application/json" aria-label="Import JSON file" style="margin-top:8px;font-size:12px" />
+    <p class="credit" id="m-credit"></p>
   </div>
-</section>
+</div>
 
-<section class="sheet inline" id="check-sheet">
-  <div class="panel">
-    <h3>Pre-trip checklist</h3>
-    <p class="lede">Ticks save on this phone. Critical items are the ones that stop the trip working.</p>
-    <div class="prog">
-      <div class="pl"><span id="ck-p">0 of 0 done</span><span id="ck-pc">0%</span></div>
-      <div class="pbar"><i id="ck-bar" style="width:0%"></i></div>
-    </div>
-    <div id="ck-groups"></div>
+<div class="veil trailer" id="trailer-veil" hidden>
+  <div class="trailer">
+    <button class="sm-x" id="trailer-close" aria-label="Close" style="top:-6px;right:-4px">✕</button>
+    <video id="trailer-video" playsinline controls preload="none" poster="media/og-card.png" aria-label="Trip trailer">
+      <source src="media/teaser-34s.mp4" type="video/mp4">
+    </video>
+    <div class="tcap">34 seconds of the trip · tap to play</div>
   </div>
-</section>
-
-<footer class="foot">
-  <div class="wrap" style="padding:0">
-    <b>Before you go.</b> Opening hours, lift prices and onsen rates shift between now and April 2027 — re-check
-    anything you are booking on the day. Map links open Google Maps directions on your phone.<br>
-    Photos from Wikimedia Commons, with the source and licence credited on each image.
-  </div>
-</footer>
+</div>
 
 <script src="scripts/itinerary-store.js"></script>
 <script>
+/* state */
 const state = {
-  cur: 'hkd',
-  day: 'all',
-  filter: 'all',
-  editMode: false,
+  cur: 'hkd', tab: 'feed', day: 'all', filter: 'all', editMode: false,
+  open: new Set(), noteOpen: new Set(), typing: new Set(),
   checked: JSON.parse(localStorage.getItem('th2027_check') || '{}'),
 };
 const FILTERS = [
-  {id:'all', label:'All'},
-  {id:'skiing', label:'Skiing & Pandaruman', dot:'#2c6ea8'},
-  {id:'onsen', label:'Onsen', dot:'#8c4a2f'},
-  {id:'wife', label:'Wife Non-Ski', dot:'#b0476b'},
-  {id:'food', label:'Food & Tabelog', dot:'#a4552a'},
-  {id:'shopping', label:'Shopping', dot:'#6b4e9e'},
-  {id:'logistics', label:'Logistics', dot:'#4a6b52'},
+  {id:'all', label:'All'}, {id:'skiing', label:'⛷ Ski'}, {id:'onsen', label:'♨️ Onsen'},
+  {id:'food', label:'🍜 Food'}, {id:'wife', label:'🌸 Non-ski'}, {id:'shopping', label:'🛍 Shop'}, {id:'logistics', label:'🚐 Logistics'},
 ];
-const CATC = {skiing:'#2c6ea8', onsen:'#8c4a2f', wife:'#b0476b', food:'#a4552a', shopping:'#6b4e9e', logistics:'#4a6b52'};
+const CATMETA = {
+  skiing:{label:'Skiing', emoji:'⛷'}, onsen:{label:'Onsen', emoji:'♨️'}, wife:{label:'Non-ski', emoji:'🌸'},
+  food:{label:'Food', emoji:'🍜'}, shopping:{label:'Shopping', emoji:'🛍'}, logistics:{label:'Logistics', emoji:'🚐'},
+};
+const REACTIONS = [{type:'must',label:'Must',emoji:'⭐'},{type:'fun',label:'Fun',emoji:'👍'},{type:'discuss',label:'Discuss',emoji:'🤔'},{type:'skip',label:'Skip',emoji:'❌'}];
 
-/* ---------------- data ---------------- */
-let DATA = null;
-const PHOTO = {};   // query -> {thumb, page, artist, license}
-
-const money = (v, cur) => cur === 'hkd'
-  ? 'HK$' + Math.round(v).toLocaleString()
-  : '¥' + Math.round(v).toLocaleString();
+let DATA = null, CLIMATE = null;
+const PHOTO = {};
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const mapsLink = q => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
 const dirLink = (o,d) => 'https://www.google.com/maps/dir/?api=1&origin=' + encodeURIComponent(o) + '&destination=' + encodeURIComponent(d) + '&travelmode=driving';
+const money = (v, cur) => cur === 'hkd' ? 'HK$' + Math.round(v).toLocaleString() : '¥' + Math.round(v).toLocaleString();
+const toMins = t => { const [h,m] = String(t||'00:00').split(':').map(Number); return (h||0)*60 + (m||0); };
 
-/* ---------------- render ---------------- */
-function renderMast(){
-  const t = DATA.trip;
-  const fam = document.getElementById('m-family');
-  if (fam) fam.innerHTML = `<b>${esc(t.family.split(' (')[0])}</b> · aged ${esc((t.family.match(/\((.+?)\)/)||['',''])[1])} · all times local`;
-  const kick = document.getElementById('m-kicker');
-  if (kick) kick.textContent = 'Family Itinerary · ' + t.dates;
-  const ttl = document.getElementById('m-title');
-  if (ttl) ttl.textContent = t.title;
-  document.getElementById('m-sub').textContent = t.subtitle + ' · ' + t.dates;
-  document.getElementById('m-stats').innerHTML = t.hero.map(s =>
-    `<div class="stat"><b>${esc(s.value)}</b><span>${esc(s.label)}</span></div>`).join('');
-  document.getElementById('m-windows').innerHTML = t.windows.map(w =>
-    `<div class="win"><div class="d">${esc(w.day)}</div><div><p class="l">${esc(w.label)}</p><p class="x">${esc(w.detail)}</p></div></div>`).join('');
-  document.getElementById('m-tips').innerHTML = t.tips.map(x => '<li>' + x.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>') + '</li>').join('');
+function firstSentence(text){
+  const t = String(text || '').trim();
+  if (!t) return '';
+  const m = t.match(/^(.{25,}?[.!?])(\s|$)/);
+  if (m) return m[1];
+  return t.length > 120 ? t.slice(0, 117).trimEnd() + '…' : t;
 }
-
-// In-page anchor jumps: native #hash scrolling is animated by
-// html{scroll-behavior:smooth} and is cancelled when the layout settles, so
-// drive it explicitly with an instant jump.
-document.addEventListener('click', (e) => {
-  const a = e.target.closest('[data-go]');
-  if (!a) return;
-  const t = document.getElementById(a.dataset.go);
-  if (!t) return;
-  e.preventDefault();
-  setTimeout(() => {
-    const y = t.getBoundingClientRect().top + window.scrollY - 12;
-    window.scrollTo({top: Math.max(0, y), behavior: 'instant'});
-  }, 0);
-});
-
-function renderTabs(){
-  const days = DATA.days;
-  const el = document.getElementById('daytabs');
-  const mk = (id,label,date,dow,on) => `<button class="daytab${on?' on':''}" data-day="${id}">${label}<small>${date} ${dow}</small></button>`;
-  el.innerHTML = mk('all',`All ${days.length} days`,'','', state.day==='all') +
-    days.map(d => mk(d.id, d.n, d.date, d.dow, state.day===d.id)).join('');
-  el.querySelectorAll('[data-day]').forEach(b => b.onclick = () => {
-    state.day = b.dataset.day; renderTabs(); renderMain();
-    // Land on the first day heading, not the top of the page. When 'all' is
-    // selected there is no single day to target, so fall back to the itinerary.
-    const t = document.querySelector('#main .dayhead') || document.getElementById('main');
-    if (!t) return;
-    // renderMain() just replaced #main's contents, so the smooth-scroll target
-    // no longer exists in layout terms. Wait a frame, then jump instantly -
-    // html{scroll-behavior:smooth} would otherwise animate from a stale offset
-    // and Chrome cancels it, leaving the page at the top.
-    setTimeout(() => {
-      const y = t.getBoundingClientRect().top + window.scrollY - 12;
-      window.scrollTo({top: Math.max(0, y), behavior: 'instant'});
-    }, 0);
-  });
-}
-
-function renderPills(){
-  const el = document.getElementById('pills');
-  el.innerHTML = FILTERS.map(f => {
-    const on = state.filter === f.id;
-    const dot = f.dot ? `<span class="dot" style="background:${f.dot}"></span>` : '';
-    return `<button class="pill${on?' on':''}" data-c="${f.id}" style="${on&&f.dot?'':'background:'+(on?'':'var(--card)')+';color:'+(on?'#fff':'var(--muted)')}">${dot}${f.label}</button>`;
-  }).join('');
-  el.querySelectorAll('[data-c]').forEach(b => b.onclick = () => { state.filter = b.dataset.c; renderPills(); renderMain(); });
-}
-
 function photoFor(item){
-  const list = item.photos || [];
-  for (const q of list){
+  for (const q of (item.photos || [])){
     const p = PHOTO[q];
-    if (p && p.thumb) return {src:p.thumb, credit:p};
+    if (p && p.thumb) return {src:p.thumb, credit:p, q};
   }
   return null;
 }
-
-function kidStars(n){
-  let s = '';
-  for (let i=1;i<=5;i++) s += i<=n ? '★' : '☆';
-  return s;
-}
-
-const REACTIONS = [
-  {type:'must', label:'⭐ Must Go'},
-  {type:'fun', label:'👍 Fun'},
-  {type:'discuss', label:'🤔 Discuss'},
-  {type:'skip', label:'❌ Skip'},
-];
-
-function card(item, prev, dayId){
-  const p = photoFor(item);
-  const b = [];
-  if (item.drive) b.push(`<span class="bd drive" title="Drive / transfer time">🚗 ${esc(item.drive)}</span>`);
-  if (item.kid) b.push(`<span class="bd kid" title="Kid-friendly score out of 5">👦 Kid ${kidStars(item.kid)}</span>`);
-  if (item.tabelog) b.push(`<span class="bd tab">Tabelog <span class="stars">${'★'.repeat(Math.round(item.tabelog))}</span> ${item.tabelog.toFixed(2)}</span>`);
-  if (item.hours) b.push(`<span class="bd hrs" title="Verified operating hours">🕐 ${esc(item.hours.split(' - ')[0])}</span>`);
-  if (item.tier) b.push(`<span class="bd tier" title="Budget tier">${esc(item.tier)}</span>`);
-  if (item.duration) b.push(`<span class="bd">⏱ ${esc(item.duration)}</span>`);
-  for (const f of (item.flags||[])) b.push(`<span class="bd warn">⚠ ${esc(f)}</span>`);
-
-  const ph = p
-    ? `<img src="${esc(p.src)}" alt="${esc(item.name)}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-       <div class="ph" style="display:none">${esc(item.name)}</div>`
-    : `<div class="ph">${esc(item.name)}</div>`;
-  const credit = p && p.credit
-    ? `<span class="credit">📷 <a href="${esc(p.credit.page)}" target="_blank" rel="noopener">${esc(p.credit.artist || p.credit.license || 'Wikimedia Commons')}</a></span>` : '';
-
-  const reactions = item.reactions || {};
-  const reactHtml = state.editMode
-    ? `<div class="react-row">${REACTIONS.map(r => {
-        const on = (reactions[r.type] || 0) > 0;
-        return `<button type="button" class="react-chip${on?' on':''}" data-react="${r.type}" data-day="${esc(dayId)}" data-item="${esc(item.id)}">${r.label}</button>`;
-      }).join('')}</div>`
-    : (() => {
-        const active = REACTIONS.filter(r => (reactions[r.type] || 0) > 0);
-        return active.length ? `<div class="react-badges">${active.map(r => `<span class="react-badge">${r.label}</span>`).join('')}</div>` : '';
-      })();
-
-  const whyHtml = state.editMode
-    ? `<p class="why"><b>Why It's a Must-Do.</b> <span class="editable" contenteditable="true" data-edit-field="why" data-day="${esc(dayId)}" data-item="${esc(item.id)}">${esc(item.why || '')}</span></p>`
-    : `<p class="why"><b>Why It's a Must-Do.</b> ${esc(item.why || '')}</p>`;
-
-  const tipHtml = state.editMode
-    ? `<p class="tip"><b>Wife &amp; Kids Tip.</b> <span class="editable" contenteditable="true" data-edit-field="tip" data-day="${esc(dayId)}" data-item="${esc(item.id)}">${esc(item.tip || '')}</span></p>`
-    : `<p class="tip"><b>Wife &amp; Kids Tip.</b> ${esc(item.tip || '')}</p>`;
-
-  const parkHtml = item.parking_note
-    ? `<p class="tip park"><b>🅿️ Parking &amp; Transit.</b> ${esc(item.parking_note)}</p>` : '';
-
-  const delBtn = state.editMode
-    ? `<button type="button" class="act del-stop" data-del-day="${esc(dayId)}" data-del-item="${esc(item.id)}" aria-label="Delete stop">🗑️ Delete</button>`
-    : '';
-
-  return `<article class="card" id="card-${esc(item.id)}">
-    <div class="photo">${ph}${credit}</div>
-    <div class="badges">${b.join('')}</div>
-    <div class="body">
-      ${reactHtml}
-      ${whyHtml}
-      ${tipHtml}
-      ${parkHtml}
-      <p class="hours"><b>Hours</b><span>${esc(item.hours || '—')}</span></p>
-      <div class="flags">${(item.flags||[]).map(f=>`<span class="fl">${esc(f)}</span>`).join('')}</div>
-      <div class="acts">
-        ${item.maps ? `<a class="act maps" href="${mapsLink(item.maps)}" target="_blank" rel="noopener">📍 Map</a>` : ''}
-        ${prev && item.maps ? `<a class="act" href="${dirLink(prev, item.maps)}" target="_blank" rel="noopener">🚗 Drive here</a>` : ''}
-        <button class="act share" data-share="${esc(item.id)}">↗ Share</button>
-        ${delBtn}
-      </div>
-    </div>
-  </article>`;
-}
-
-function renderMain(){
-  const main = document.getElementById('main');
-  const days = DATA.days.filter(d => state.day === 'all' || d.id === state.day);
-  let html = '';
-  for (const d of days){
-    let items = d.items;
-    if (state.filter !== 'all') items = items.filter(i => (i.cats||[]).includes(state.filter));
-    html += `<section class="dayhead">
-      <div class="n">${esc(d.n)} · ${esc(d.date)} · ${esc(d.dow)} · ${esc(d.place)}</div>
-      <h2>${esc(d.title)}</h2>
-      <div class="meta"><span class="tag dark">${esc(d.tz)}</span><span class="tag">${items.length} stops</span>
-        <span class="tag">${esc(d.items.filter(i=>(i.cats||[]).includes('food')).length)} food</span>
-        <span class="tag">${esc(d.items.filter(i=>(i.cats||[]).includes('skiing')).length)} ski</span>
-        <span class="tag">${esc(d.items.filter(i=>(i.cats||[]).includes('onsen')).length)} onsen</span>
-        <span class="tag">${esc(d.items.filter(i=>(i.cats||[]).includes('wife')).length)} wife non-ski</span></div>
-      ${d.note ? `<p class="daynote">${esc(d.note)}</p>` : ''}
-    </section>`;
-
-    if (state.editMode){
-      html += `<div class="day-notes-box">
-        <label class="day-notes-lbl" for="notes-${esc(d.id)}">Wishlist &amp; Feedback for Nikki / Jay</label>
-        <textarea class="day-notes-input" id="notes-${esc(d.id)}" data-day-notes="${esc(d.id)}" placeholder="Add wishlist ideas, changes, or feedback for Nikki / Jay...">${esc(d.notes || '')}</textarea>
-      </div>`;
-    } else if (d.notes && d.notes.trim()){
-      html += `<div class="day-notes-view"><b>Wishlist &amp; Feedback for Nikki / Jay</b>${esc(d.notes)}</div>`;
-    }
-
-    if (!items.length){
-      html += `<div class="empty"><p class="big">Nothing in this filter on ${esc(d.n)}.</p><p>Try “All” or switch day.</p></div>`;
-      if (state.editMode){
-        html += `<button type="button" class="add-stop-btn" data-add-stop="${esc(d.id)}">+ Add Stop / Venue</button>`;
-      }
-      continue;
-    }
-    html += `<div class="tl">`;
-    items.forEach((it, i) => {
-      const cat = (it.cats||[])[0] || 'logistics';
-      const prev = i>0 ? items[i-1].maps : null;
-      const timeHtml = state.editMode
-        ? `<div class="stoptime editable" contenteditable="true" data-edit-field="time" data-day="${esc(d.id)}" data-item="${esc(it.id)}">${esc(it.time)}</div>`
-        : `<div class="stoptime">${esc(it.time)}</div>`;
-      const nameHtml = state.editMode
-        ? `<div class="stopname editable" contenteditable="true" data-edit-field="name" data-day="${esc(d.id)}" data-item="${esc(it.id)}">${esc(it.name)}</div>`
-        : `<div class="stopname">${esc(it.name)}</div>`;
-      html += `<div class="stop cat-${cat}">
-        ${timeHtml}
-        ${nameHtml}
-        ${it.jp ? `<div class="stopjp">${esc(it.jp)}</div>` : ''}
-        ${card(it, prev, d.id)}
-      </div>`;
-    });
-    if (state.editMode){
-      html += `<button type="button" class="add-stop-btn" data-add-stop="${esc(d.id)}">+ Add Stop / Venue</button>`;
-    }
-    html += `</div>`;
-  }
-  if (!days.length) html = `<div class="empty"><p class="big">No day selected.</p></div>`;
-  main.innerHTML = html;
-  // share buttons: hand a single stop to the family, not a screenshot
-  main.querySelectorAll('[data-share]').forEach(function(b){
-    b.onclick = function(){
-      const it = findItem(b.dataset.share);
-      if (it) shareStop(it);
-    };
-  });
-  if (state.editMode){
-    main.querySelectorAll('[data-edit-field]').forEach(function(el){
-      el.addEventListener('keydown', function(e){
-        if (e.key === 'Enter' && (el.dataset.editField === 'time' || el.dataset.editField === 'name')){
-          e.preventDefault();
-          el.blur();
-        }
-      });
-      el.addEventListener('blur', function(e){
-        const dayId = el.dataset.day;
-        const itemId = el.dataset.item;
-        const field = el.dataset.editField;
-        const val = el.textContent.trim();
-        const dayObj = (DATA.days || []).find(d => d.id === dayId);
-        const itemObj = dayObj && (dayObj.items || []).find(i => i.id === itemId);
-        const prevVal = itemObj ? String(itemObj[field] == null ? '' : itemObj[field]).trim() : '';
-        if (val === prevVal) return;
-        const nextTarget = e.relatedTarget;
-        const focusInfo = nextTarget && nextTarget.dataset && nextTarget.dataset.editField
-          ? { day: nextTarget.dataset.day, item: nextTarget.dataset.item, field: nextTarget.dataset.editField }
-          : null;
-        ItineraryStore.updateItem(dayId, itemId, { [field]: val });
-        if (focusInfo){
-          const target = main.querySelector(`[data-day="${focusInfo.day}"][data-item="${focusInfo.item}"][data-edit-field="${focusInfo.field}"]`);
-          if (target) target.focus();
-        }
-      });
-    });
-    main.querySelectorAll('[data-react]').forEach(function(b){
-      b.onclick = function(){
-        ItineraryStore.toggleReaction(b.dataset.day, b.dataset.item, b.dataset.react);
-      };
-    });
-    main.querySelectorAll('[data-del-item]').forEach(function(b){
-      b.onclick = function(){
-        const it = findItem(b.dataset.delItem);
-        const label = it ? it.name : 'this stop';
-        if (confirm('Delete "' + label + '"?')){
-          ItineraryStore.deleteItem(b.dataset.delDay, b.dataset.delItem);
-          toast('Stop removed');
-        }
-      };
-    });
-    main.querySelectorAll('[data-add-stop]').forEach(function(b){
-      b.onclick = function(){
-        ItineraryStore.addItem(b.dataset.addStop, { name: 'New Activity', time: '12:00' });
-        toast('Added new stop');
-      };
-    });
-    main.querySelectorAll('[data-day-notes]').forEach(function(ta){
-      ta.addEventListener('blur', function(){
-        const dayId = ta.dataset.dayNotes;
-        const dayObj = (DATA.days || []).find(d => d.id === dayId);
-        const prevNotes = dayObj ? (dayObj.notes || '') : '';
-        if (ta.value !== prevNotes){
-          ItineraryStore.setDayNotes(dayId, ta.value);
-          toast('Day notes saved');
-        }
-      });
-    });
-  }
+function dayCover(day){
+  for (const it of (day.items || [])){ const p = photoFor(it); if (p) return p; }
+  return null;
 }
 function findItem(id){
   for (const d of DATA.days){
-    for (const it of d['items']){
+    for (const it of d.items){
       if (it.id === id){ it._day = d; return it; }
     }
   }
   return null;
 }
+function findDayItem(dayId, itemId){
+  const d = DATA.days.find(x => x.id === dayId);
+  if (!d) return null;
+  return d.items.find(i => i.id === itemId) || null;
+}
 
-/* ---------------- budget ---------------- */
+/* header */
+function renderHeader(){
+  const t = DATA.trip;
+  const tt = document.getElementById('trip-title'), ts = document.getElementById('trip-sub');
+  if (tt) tt.textContent = t.title;
+  if (ts) ts.textContent = t.dates + ' · ' + t.family.split(' (')[0];
+  const ms = document.getElementById('m-stats');
+  if (ms && t.hero) ms.innerHTML = t.hero.map(s => `<div class="stat"><b>${esc(s.value)}</b><span>${esc(s.label)}</span></div>`).join('');
+  const cr = document.getElementById('m-credit');
+  if (cr) cr.innerHTML = 'Photos from Wikimedia Commons, credited per image. Hours, prices and lift rates shift before April 2027 — re-check anything you are booking on the day.';
+}
+
+function renderStories(){
+  const el = document.getElementById('storyrow');
+  if (!el) return;
+  let html = `<button class="story${state.day==='all'?' on':''}" data-act="day" data-day="all">
+      <span class="ring"><span class="glyph">✦</span></span><em>All</em><small>${DATA.days.length} days</small></button>
+    <button class="story" data-act="trailer">
+      <span class="ring"><img src="media/og-card.png" alt="" onerror="this.parentNode.innerHTML='<span class=&quot;glyph&quot;>▶</span>'"></span><em>Reel</em><small>0:34</small></button>`;
+  for (const d of DATA.days){
+    const p = dayCover(d);
+    const img = p ? `<img src="${esc(p.src)}" alt="" loading="lazy">` : `<span class="glyph">${esc(d.date.split(' ')[1]||'•')}</span>`;
+    html += `<button class="story${state.day===d.id?' on':''}" data-act="day" data-day="${esc(d.id)}">
+      <span class="ring">${img}</span><em>${esc(d.n.replace('Day ','D'))}</em><small>${esc(d.date)}</small></button>`;
+  }
+  el.innerHTML = html;
+}
+
+function renderChips(){
+  const el = document.getElementById('chiprow');
+  if (!el) return;
+  el.hidden = state.tab !== 'feed';
+  el.innerHTML = FILTERS.map(f => `<button class="fchip${state.filter===f.id?' on':''}" data-act="filter" data-filter="${f.id}">${esc(f.label)}</button>`).join('');
+}
+
+function renderNow(){
+  const el = document.getElementById('nowcard');
+  if (!el) return;
+  const D = {day0:'2027-03-27',day1:'2027-03-28',day2:'2027-03-29',day3:'2027-03-30',day4:'2027-03-31',
+             day5:'2027-04-01',day6:'2027-04-02',day7:'2027-04-03',day8:'2027-04-04',day9:'2027-04-05'};
+  const destNow = tz => {
+    const off = tz === 'JST' ? 9 : 8;
+    const d = new Date(Date.now() + (new Date().getTimezoneOffset() + off*60) * 60000);
+    return {date: d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),
+            mins: d.getHours()*60 + d.getMinutes(),
+            label: d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})};
+  };
+  let hit = null;
+  for (const d of DATA.days){ const n = destNow(d.tz); if (n.date === D[d.id]){ hit = {day:d, now:n}; break; } }
+  if (!hit){
+    const target = new Date(D.day0 + 'T00:00:00+09:00');
+    const days = Math.max(0, Math.ceil((target - new Date()) / 86400000));
+    el.innerHTML = `⏳ Trip starts in <b>${days} days</b> · ${esc(DATA.trip.family)} · swipe the circles to browse`;
+    return;
+  }
+  const items = hit.day.items, now = hit.now.mins;
+  let cur = null, next = null;
+  for (const it of items){ const m = toMins(it.time); if (m <= now) cur = it; else if (!next) next = it; }
+  const item = cur || next;
+  if (!item){ el.innerHTML = `✅ ${esc(hit.day.n)} complete`; return; }
+  el.innerHTML = `${cur ? '🟢 Now' : '⏭ Next'} · <b>${esc(item.name)}</b> · ${esc(hit.day.n)} ${esc(hit.now.label)} ${esc(hit.day.tz)} <a href="#" data-act="jump" data-item="${esc(item.id)}">open</a>`;
+}
+
+/* feed */
+function reactionBar(item, dayId){
+  const rx = item.reactions || {};
+  const btns = REACTIONS.map(r => {
+    const on = (rx[r.type] || 0) > 0;
+    return `<button type="button" class="rx${on?' on':''}" data-act="react" data-day="${esc(dayId)}" data-item="${esc(item.id)}" data-type="${r.type}" aria-pressed="${on}">${r.emoji}<span>${r.label}</span></button>`;
+  }).join('');
+  const d = DATA.days.find(x => x.id === dayId);
+  const idx = d ? d.items.findIndex(i => i.id === item.id) : -1;
+  const prevItem = idx > 0 ? d.items[idx-1] : null;
+  return `<div class="prow">
+    ${btns}<span class="sp"></span>
+    ${item.maps ? `<a class="ico" href="${mapsLink(item.maps)}" target="_blank" rel="noopener" aria-label="Open in Google Maps" title="Map">📍</a>` : ''}
+    ${prevItem && prevItem.maps && item.maps ? `<a class="ico" href="${dirLink(prevItem.maps, item.maps)}" target="_blank" rel="noopener" aria-label="Drive here" title="Drive here">🚗</a>` : ''}
+    <button type="button" class="ico" data-act="share" data-item="${esc(item.id)}" aria-label="Share this stop" title="Share">↗</button>
+  </div>`;
+}
+
+function postCard(item, dayId){
+  const p = photoFor(item);
+  const cat = (item.cats || [])[0] || 'logistics';
+  const cm = CATMETA[cat] || {label:cat, emoji:'•'};
+  const open = state.open.has(item.id);
+  const why = item.why || '';
+  const short = firstSentence(why);
+  const hasMore = why.length > short.length + 12 || item.tip || item.hours || item.parking_note || item.drive || item.duration;
+  const ph = p ? `<img src="${esc(p.src)}" alt="${esc(item.name)}" loading="lazy" onerror="this.style.display='none'">` : '';
+  const credit = (p && p.credit && p.credit.page)
+    ? `<span class="credit">📷 <a href="${esc(p.credit.page)}" target="_blank" rel="noopener">${esc(p.credit.artist || p.credit.license || 'Wikimedia Commons')}</a></span>` : '';
+  const flags = (item.flags || []).map(f => `<div class="callout">⚠️ ${esc(f)}</div>`).join('');
+  const ratingBits = [];
+  if (item.tabelog) ratingBits.push(`<span class="rtg gold">★ ${Number(item.tabelog).toFixed(2)} · Tabelog</span>`);
+  if (item.kid) ratingBits.push(`<span class="rtg">👦 Kid score ${item.kid}/5</span>`);
+  if (item.tier) ratingBits.push(`<span class="rtg">${esc(item.tier)}</span>`);
+
+  const take = item.comment || '';
+  let takeHtml;
+  if (state.typing.has(item.id)){
+    takeHtml = `<textarea class="take-input" data-item="${esc(item.id)}" data-day="${esc(dayId)}" placeholder="Family take — who loved it, what to order, what to skip…">${esc(take)}</textarea>`;
+  } else if (take){
+    takeHtml = `<div class="take"><b>Family take</b>${esc(take)}</div>`;
+  } else {
+    takeHtml = `<button type="button" class="addtake" data-act="take" data-item="${esc(item.id)}" data-day="${esc(dayId)}">＋ Add a family take</button>`;
+  }
+
+  const nameHtml = state.editMode
+    ? `<h3><span class="editable" contenteditable="true" data-edit-field="name" data-day="${esc(dayId)}" data-item="${esc(item.id)}">${esc(item.name)}</span></h3>`
+    : `<h3>${esc(item.name)}</h3>`;
+  const timeHtml = state.editMode
+    ? `<span class="chip time"><span class="editable" contenteditable="true" data-edit-field="time" data-day="${esc(dayId)}" data-item="${esc(item.id)}">${esc(item.time)}</span></span>`
+    : `<span class="chip time">${esc(item.time)}</span>`;
+  const whyHtml = state.editMode
+    ? `<p class="why"><span class="tag">WHY</span><span class="editable" contenteditable="true" data-edit-field="why" data-day="${esc(dayId)}" data-item="${esc(item.id)}">${esc(why)}</span></p>`
+    : `<p class="why"><span class="tag">WHY</span>${esc(open ? why : short)}${hasMore && !open ? `<button type="button" class="morebtn" data-act="expand" data-id="${esc(item.id)}">more</button>` : ''}</p>`;
+
+  let det = '';
+  if (open){
+    const kv = [];
+    if (item.duration) kv.push(`⏱ ${esc(item.duration)}`);
+    if (item.drive) kv.push(`🚗 ${esc(item.drive)}`);
+    if (item.hours) kv.push(`🕐 ${esc(item.hours)}`);
+    det = `<div class="det">
+      ${kv.length ? `<div class="kv">${kv.map(x=>`<span>${x}</span>`).join('')}</div>` : ''}
+      ${item.tip ? `<p><b>Tip.</b> ${state.editMode
+        ? `<span class="editable" contenteditable="true" data-edit-field="tip" data-day="${esc(dayId)}" data-item="${esc(item.id)}">${esc(item.tip)}</span>`
+        : esc(item.tip)}</p>` : ''}
+      ${item.parking_note ? `<p><b>🅿️ Parking.</b> ${esc(item.parking_note)}</p>` : ''}
+      ${credit}
+      <button type="button" class="morebtn" data-act="expand" data-id="${esc(item.id)}">less</button>
+    </div>`;
+  }
+  const delBtn = state.editMode
+    ? `<button type="button" class="addtake" data-act="del-stop" data-day="${esc(dayId)}" data-item="${esc(item.id)}">🗑 Remove stop</button>` : '';
+
+  return `<article class="post" id="card-${esc(item.id)}">
+    <div class="pmedia">
+      ${ph}
+      <div class="ptop">${timeHtml}<span class="chip cat">${cm.emoji} ${esc(cm.label)}</span></div>
+      <div class="pbot">${nameHtml}${item.jp ? `<div class="jp">${esc(item.jp)}</div>` : ''}
+        ${ratingBits.length ? `<div class="prate">${ratingBits.join('')}</div>` : ''}
+      </div>
+    </div>
+    ${reactionBar(item, dayId)}
+    <div class="pbody">
+      ${whyHtml}
+      ${flags ? `<div class="callouts">${flags}</div>` : ''}
+      ${det}
+      ${takeHtml}
+      ${delBtn}
+    </div>
+  </article>`;
+}
+
+function feedHtml(){
+  const days = DATA.days.filter(d => state.day === 'all' || d.id === state.day);
+  if (!days.length) return `<div class="empty"><b>No day selected.</b></div>`;
+  let html = '';
+  for (const d of days){
+    const allItems = d.items || [];
+    const items = state.filter === 'all' ? allItems : allItems.filter(i => (i.cats||[]).includes(state.filter));
+    const cp = dayCover(d);
+    const nOpen = state.noteOpen.has(d.id);
+    const note = d.note || '';
+    const noteShort = firstSentence(note);
+    const counts = ['food','skiing','onsen','wife'].map(c => [c, allItems.filter(i => (i.cats||[]).includes(c)).length]).filter(x => x[1] > 0);
+    html += `<section class="cover" id="day-${esc(d.id)}"${cp ? ` style="background-image:url('${esc(cp.src)}')"` : ''}>
+      ${cp ? `<img class="cimg" src="${esc(cp.src)}" alt="" loading="lazy" onerror="this.style.display='none'">` : ''}
+      <div class="cbody">
+        <div class="kick">${esc(d.n)} · ${esc(d.date)} · ${esc(d.dow)} · ${esc(d.place)}</div>
+        <h2>${esc(d.title)}</h2>
+        ${note ? `<p class="cnote">${esc(nOpen ? note : noteShort)} ${note.length > noteShort.length + 12 ? `<button type="button" data-act="note-more" data-id="${esc(d.id)}">${nOpen ? 'less' : 'read more'}</button>` : ''}</p>` : ''}
+        <div class="cpills">${counts.map(([c,n]) => `<span class="cpill">${(CATMETA[c]||{}).emoji||''} ${n} ${esc((CATMETA[c]||{}).label||c)}</span>`).join('')}</div>
+      </div>
+    </section>`;
+    if (!items.length){
+      html += `<div class="empty"><b>Nothing in this filter on ${esc(d.n)}.</b>Try “All” or another day.</div>`;
+    } else {
+      for (const it of items) html += postCard(it, d.id);
+    }
+    if (state.editMode){
+      html += `<button type="button" class="addstop" data-act="add-stop" data-day="${esc(d.id)}">＋ Add a stop to ${esc(d.n)}</button>`;
+    }
+    html += `<div class="daychat" id="chat-${esc(d.id)}">
+      <h4>💬 Day chat · notes for Nikki &amp; the kids</h4>
+      <textarea class="take-input day-notes-input" data-day-notes="${esc(d.id)}" placeholder="Add a wishlist idea, a change, or a note for the family…">${esc(d.notes || '')}</textarea>
+    </div>`;
+  }
+  return html;
+}
+
+/* days tab */
+function daysHtml(){
+  let html = `<div class="dgrid">`;
+  for (const d of DATA.days){
+    const p = dayCover(d), items = d.items || [];
+    const foodN = items.filter(i=>(i.cats||[]).includes('food')).length, skiN = items.filter(i=>(i.cats||[]).includes('skiing')).length;
+    html += `<button class="dcard" data-act="day" data-day="${esc(d.id)}">
+      ${p ? `<img class="di" src="${esc(p.src)}" alt="" loading="lazy" onerror="this.style.display='none'">` : ''}
+      <span class="dnum">${esc(d.n.replace('Day ',''))}</span>
+      <span class="dbody">
+        <span class="dmeta">${esc(d.date)} · ${esc(d.dow)} · ${esc(d.place)}</span>
+        <h3>${esc(d.title)}</h3>
+        <span class="dtags"><span class="dtag">${items.length} stops</span>${foodN?`<span class="dtag">🍜 ${foodN}</span>`:''}${skiN?`<span class="dtag">⛷ ${skiN}</span>`:''}</span>
+      </span>
+    </button>`;
+  }
+  return html + `</div>`;
+}
+
+/* cost tab */
+function costHtml(){
+  return `<section class="panel">
+    <h3>Trip cost</h3>
+    <p class="lede" id="b-lede"></p>
+    <div class="curbar">
+      <button class="cbtn${state.cur==='hkd'?' on':''}" data-act="cur" data-cur="hkd">HKD</button>
+      <button class="cbtn${state.cur==='jpy'?' on':''}" data-act="cur" data-cur="jpy">JPY</button>
+    </div>
+    <div class="totalbox"><div class="lbl">Estimated total, family of 5</div><div class="big" id="b-total">—</div><div class="sub" id="b-sub"></div></div>
+    <div id="b-lines"></div>
+    <p class="bnote" style="margin-top:16px" id="b-foot"></p>
+  </section>`;
+}
 function renderBudget(){
-  const b = DATA.budget, cur = state.cur;
-  const rate = b.rate;
-  const val = l => cur === 'hkd' ? l.hkd : l.jpy;
-  // alt() must return a NUMBER, not a string: the old version returned '¥2,600',
-  // so alt(l)*qty was NaN and the alternate-currency column never rendered for any line.
-  const alt  = l => cur === 'hkd' ? l.jpy : l.hkd;
-  const total = b.lines.reduce((s,l)=>s + (cur==='hkd' ? l.hkd*l.qty : l.jpy*l.qty), 0);
-  const per = total/5;
-  document.getElementById('b-lede').textContent = b.note;
-  document.getElementById('b-total').textContent = money(total, cur);
-  document.getElementById('b-sub').textContent =
-    money(per, cur) + ' per person · ' + (cur==='hkd'
-      ? 'JPY ' + Math.round(total*rate.HKD_JPY).toLocaleString()
-      : 'HKD ' + Math.round(total*rate.JPY_HKD).toLocaleString());
+  const b = DATA.budget, cur = state.cur, rate = b.rate;
+  const el = id => document.getElementById(id);
+  if (!el('b-total')) return;
+  const alt = l => cur === 'hkd' ? l.jpy : l.hkd;
+  const total = b.lines.reduce((s,l) => s + (cur==='hkd' ? l.hkd*l.qty : l.jpy*l.qty), 0);
+  el('b-lede').textContent = b.note;
+  el('b-total').textContent = money(total, cur);
+  el('b-sub').textContent = money(total/5, cur) + ' per person · ' + (cur==='hkd'
+    ? 'JPY ' + Math.round(total*rate.HKD_JPY).toLocaleString() : 'HKD ' + Math.round(total*rate.JPY_HKD).toLocaleString());
   let html = '', cat = '';
   for (const l of b.lines){
     if (l.cat !== cat){ cat = l.cat; html += `<div class="cathead">${esc(cat)}</div>`; }
-    html += `<div class="bline">
-      <div><span class="ci">${esc(cat)}</span><span class="nm">${esc(l.item)}</span>
-        <span class="qt">× ${l.qty} · ${esc(l.note)}</span></div>
-      <div class="amt">${money(val(l)*l.qty, cur)}<span>${alt(l)*l.qty>0?money(alt(l)*l.qty,cur==='hkd'?'jpy':'hkd'):''}</span></div>
-    </div>`;
+    html += `<div class="bline"><div><span class="nm">${esc(l.item)}</span><span class="qt">× ${l.qty} · ${esc(l.note)}</span></div>
+      <div class="amt">${money((cur==='hkd'?l.hkd:l.jpy)*l.qty, cur)}<span>${alt(l)*l.qty>0 ? money(alt(l)*l.qty, cur==='hkd'?'jpy':'hkd') : ''}</span></div></div>`;
   }
-  document.getElementById('b-lines').innerHTML = html;
-  document.getElementById('b-foot').textContent = b.currency_note + ' Rate used: 1 HKD = ' + rate.HKD_JPY + ' JPY (' + rate.as_of + '). Update the rate before you go.';
+  el('b-lines').innerHTML = html;
+  el('b-foot').textContent = b.currency_note + ' Rate used: 1 HKD = ' + rate.HKD_JPY + ' JPY (' + rate.as_of + '). Update the rate before you go.';
 }
 
-/* ---------------- checklist ---------------- */
+/* prep tab */
+function prepHtml(){
+  return `<section class="panel" id="check-sheet">
+      <h3>Pre-trip checklist</h3>
+      <p class="lede">Ticks save on this phone. Critical items are the ones that stop the trip working.</p>
+      <div class="prog"><div class="pl"><span id="ck-p">0 of 0 done</span><span id="ck-pc">0%</span></div>
+      <div class="pbar"><i id="ck-bar" style="width:0%"></i></div></div>
+      <div id="ck-groups"></div>
+    </section>
+    <section class="panel"><h3>Weather to pack for</h3><div id="climate-mount"></div></section>
+    <section class="panel"><h3>The shape of the trip</h3><div id="m-windows"></div></section>
+    <section class="panel"><h3>Notes before you go</h3><ul class="tips" id="m-tips"></ul></section>`;
+}
 function renderCheck(){
-  const g = DATA.checklist;
-  const all = g.flatMap(x=>x.items);
-  const done = all.filter(i=>state.checked[i.id]).length;
-  const badge = document.getElementById('ck-badge'); if (badge) badge.textContent = done;
-  document.getElementById('ck-p').textContent = done + ' of ' + all.length + ' done';
-  document.getElementById('ck-pc').textContent = Math.round(done/all.length*100) + '%';
-  document.getElementById('ck-bar').style.width = (done/all.length*100) + '%';
-  document.getElementById('ck-groups').innerHTML = g.map(grp =>
-    `<div class="cgroup"><h4>${esc(grp.group)}</h4>` + grp.items.map(i =>
-      `<div class="ck${state.checked[i.id]?' done':''}" data-id="${i.id}">
-        <div class="bx">✓</div>
-        <div><div class="ct">${esc(i.text)}${i.critical?'<span class="crit">critical</span>':''}</div>
-          <div class="cd">${esc(i.detail)}</div></div>
-      </div>`).join('') + `</div>`).join('');
-  document.querySelectorAll('#ck-groups .ck').forEach(el => el.onclick = () => {
-    const id = el.dataset.id;
-    state.checked[id] = !state.checked[id];
-    localStorage.setItem('th2027_check', JSON.stringify(state.checked));
-    renderCheck();
-  });
+  if (!document.getElementById('ck-groups')) return;
+  const g = DATA.checklist, all = g.flatMap(x => x.items);
+  const done = all.filter(i => state.checked[i.id]).length;
+  const el = id => document.getElementById(id);
+  el('ck-p').textContent = done + ' of ' + all.length + ' done';
+  el('ck-pc').textContent = Math.round(done/all.length*100) + '%';
+  el('ck-bar').style.width = (done/all.length*100) + '%';
+  el('ck-groups').innerHTML = g.map(grp => `<div class="cgroup"><h4>${esc(grp.group)}</h4>` + grp.items.map(i =>
+    `<div class="ck${state.checked[i.id]?' done':''}" data-act="ck" data-id="${esc(i.id)}">
+      <div class="bx">✓</div>
+      <div><div class="ct">${esc(i.text)}${i.critical?'<span class="crit">critical</span>':''}</div>
+      <div class="cd">${esc(i.detail)}</div></div>
+    </div>`).join('') + `</div>`).join('');
 }
-
-/* ---------------- sheets ---------------- */
-document.querySelectorAll('[data-close]').forEach(e=>e.onclick = ()=>{
-  const s = e.closest('.sheet'); if (s){ s.classList.remove('open'); document.body.style.overflow=''; }
-});
-document.querySelectorAll('[data-cur]').forEach(b=>b.onclick=()=>{
-  state.cur = b.dataset.cur;
-  document.querySelectorAll('[data-cur]').forEach(x=>x.classList.toggle('on', x.dataset.cur===state.cur));
-  renderBudget();
-});
-
-
-/* ---------------- now / next ---------------- */
-function tripDates(){
-  // map day id -> YYYY-MM-DD for the 2027 trip
-  const D = {day0:'2027-03-27',day1:'2027-03-28',day2:'2027-03-29',day3:'2027-03-30',
-             day4:'2027-03-31',day5:'2027-04-01',day6:'2027-04-02',day7:'2027-04-03',
-             day8:'2027-04-04',day9:'2027-04-05'};
-  return D;
+function renderPrepText(){
+  const t = DATA.trip;
+  const mw = document.getElementById('m-windows');
+  if (mw) mw.innerHTML = (t.windows||[]).map(w => `<div class="win"><div class="d">${esc(w.day)}</div><div><p class="l">${esc(w.label)}</p><p class="x">${esc(w.detail)}</p></div></div>`).join('');
+  const mt = document.getElementById('m-tips');
+  if (mt) mt.innerHTML = (t.tips||[]).map(x => '<li>' + x.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>') + '</li>').join('');
 }
-// local time in the destination timezone (JST = UTC+9, HKT/Taipei = UTC+8)
-function destNow(tz){
-  const off = tz === 'JST' ? 9 : 8;
-  const d = new Date(Date.now() + (new Date().getTimezoneOffset() + off*60) * 60000);
-  return {date: d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),
-          mins: d.getHours()*60 + d.getMinutes(), label: d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})};
-}
-function toMins(t){ const [h,m]=t.split(':').map(Number); return h*60+(m||0); }
-
-function renderNow(){
-  const D = tripDates();
-  const el = document.getElementById('nowcard');
-  if (!el) return;
-  // find the day whose date matches today in that day's timezone
-  let hit = null;
-  for (const d of DATA.days){
-    const n = destNow(d.tz);
-    if (n.date === D[d.id]){ hit = {day:d, now:n}; break; }
-  }
-  if (!hit){
-    // not travelling: show the countdown
-    const first = DATA.days[0];
-    const n = destNow('JST');
-    const target = new Date(D.day0 + 'T00:00:00+09:00');
-    const days = Math.ceil((target - new Date()) / 86400000);
-    el.className = 'nowcard idle';
-    el.innerHTML = `<div class="nc-top"><span class="nc-lbl">Trip starts in</span>
-      <span class="nc-when">${days>0 ? days + ' days' : 'now'}</span></div>
-      <p class="nc-name">${esc(DATA.trip.title)}</p>
-      <p class="nc-meta">${esc(DATA.trip.dates)} · ${DATA.days.length} days · ${esc(DATA.trip.family.split(' (')[0])}</p>
-      <a class="nc-jump" href="#main" data-go="main">Jump to the itinerary</a>`;
-    return;
-  }
-  // within the trip: what is happening right now, and what is next
-  const items = hit.day.items;
-  const now = hit.now.mins;
-  let cur = null, next = null;
-  for (let i=0;i<items.length;i++){
-    const m = toMins(items[i].time);
-    if (m <= now) cur = items[i];
-    else if (!next) next = items[i];
-  }
-  const day = hit.day;
-  const label = cur ? 'Happening now' : (next ? 'Up next' : 'Day complete');
-  const item = cur || next;
-  if (!item){ el.className='nowcard idle'; el.innerHTML=''; return; }
-  const start = toMins(item.time);
-  const prog = cur ? Math.max(0, Math.min(100, Math.round((now-start)/(start+90-start)*100))) : 0;
-  el.className = 'nowcard';
-  el.innerHTML = `<div class="nc-top"><span class="nc-lbl">${label}</span>
-      <span class="nc-when">${day.n} · ${day.date} · ${hit.now.label} ${day.tz}</span></div>
-    <p class="nc-name">${esc(item.name)}</p>
-    <p class="nc-meta">${cur ? '<b>Started</b> ' + esc(item.time) : '<b>At</b> ' + esc(item.time)} · ${esc(item.drive||'')} ${esc(item.duration||'')}</p>
-    <div class="nc-bar"><i style="width:${prog}%"></i></div>
-    <a class="nc-jump" href="#" data-jump="${item.id}">Open this stop</a>`;
-  el.querySelector('[data-jump]').onclick = (e) => {
-    e.preventDefault();
-    state.day = 'all';
-    renderTabs(); renderMain();
-    const t = setTimeout(() => {
-      const target = document.getElementById('card-' + item.id);
-      if (target) { target.scrollIntoView({behavior:'smooth', block:'center'}); target.classList.add('flashme'); setTimeout(()=>target.classList.remove('flashme'),1600); }
-    }, 60);
-  };
-}
-
-/* ---------------- climate ---------------- */
 function renderClimate(){
   const mount = document.getElementById('climate-mount');
   if (!mount || !CLIMATE) return;
-  const D = tripDates();
+  const D = {day0:'2027-03-27',day1:'2027-03-28',day2:'2027-03-29',day3:'2027-03-30',day4:'2027-03-31',
+             day5:'2027-04-01',day6:'2027-04-02',day7:'2027-04-03',day8:'2027-04-04',day9:'2027-04-05'};
   const rows = [];
   for (const d of DATA.days){
     for (const [k, v] of Object.entries(CLIMATE)){
@@ -1050,286 +669,305 @@ function renderClimate(){
     }
   }
   if (!rows.length) return;
-  mount.innerHTML = `<div class="cathead" style="border-top:2px solid var(--line)">Typical weather · late March in Hokkaido</div>
-    <div class="climate">` + rows.map(r => `<div class="cbox">
-      <div class="cd">${esc(r.day.date.slice(5))} · ${esc(r.place)}</div>
-      <div class="ct">${r.tmax}°</div>
-      <div class="cl">low ${r.tmin}°</div>
-      <div class="cs">${r.snow>0.3 ? r.snow+'cm snow' : 'no snow'}</div>
-    </div>`).join('') + `</div>
-    <p class="bnote">Averages of the same calendar dates in recent years, not a forecast - the trip is still months away. Furano at night runs below freezing, so the onsen stops are not optional.</p>`;
+  mount.innerHTML = `<div class="climate">` + rows.map(r => `<div class="cbox">
+      <div class="cd">${esc(r.day.date.slice(0,6))} · ${esc(r.place)}</div>
+      <div class="ct">${r.tmax}°</div><div class="cl">low ${r.tmin}°</div>
+      <div class="cs">${r.snow>0.3 ? r.snow+'cm snow' : 'no snow'}</div></div>`).join('') + `</div>
+    <p class="bnote" style="margin-top:10px">Averages of the same calendar dates in recent years, not a forecast — the trip is still months away. Furano at night runs below freezing, so the onsen stops are not optional.</p>`;
 }
 
-/* ---------------- offline + install + service worker ---------------- */
-let CLIMATE = null;
-function netStatus(){
-  const on = navigator.onLine;
-  const b = document.getElementById('offline-badge');
-  b.classList.toggle('show', !on);
-  b.textContent = on ? '' : '📡 Offline - showing the saved trip';
-  b.classList.toggle('gap', !on);
+/* main render */
+function renderMain(){
+  const main = document.getElementById('main');
+  if (!main || !DATA) return;
+  if (state.tab === 'feed'){
+    main.innerHTML = feedHtml();
+    if (state.typing.size){
+      const last = [...state.typing].pop();
+      const ta = main.querySelector(`.take-input[data-item="${last}"]`);
+      if (ta) ta.focus();
+    }
+  } else if (state.tab === 'days'){
+    main.innerHTML = daysHtml();
+  } else if (state.tab === 'cost'){
+    main.innerHTML = costHtml(); renderBudget();
+  } else if (state.tab === 'prep'){
+    main.innerHTML = prepHtml(); renderCheck(); renderClimate(); renderPrepText();
+  }
+  document.querySelectorAll('#dock .dbtn').forEach(b => b.classList.toggle('on', b.dataset.tab === state.tab));
 }
-function registerSW(){
-  if (!('serviceWorker' in navigator)) return;
-  navigator.serviceWorker.register('sw.js').catch(()=>{});
-}
-function installPrompt(){
-  const card = document.getElementById('install-card');
-  if (!card) return;
-  const dismissed = localStorage.getItem('th2027_install');
-  const standalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone;
-  if (!dismissed && !standalone && !state.dismissedInstall) card.classList.add('show');
-  document.getElementById('install-yes').onclick = () => {
-    toast('In Safari: tap Share, then Add to Home Screen');
-  };
-  document.getElementById('install-no').onclick = () => {
-    card.classList.remove('show');
-    localStorage.setItem('th2027_install','1');
-  };
-}
+function renderAll(){ renderHeader(); renderStories(); renderChips(); renderNow(); renderMain(); }
 
-
-/* ---------------- native share sheet ---------------- */
+/* toast + share */
+function toast(msg){
+  let t = document.getElementById('toast');
+  if (!t){ t = document.createElement('div'); t.id = 'toast'; document.body.appendChild(t); }
+  t.textContent = msg;
+  t.style.cssText = 'position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);'
+    + 'background:#141210;color:#f6f3ee;padding:11px 18px;border-radius:999px;font-size:13px;font-weight:700;'
+    + 'z-index:95;box-shadow:0 10px 30px -8px rgba(0,0,0,.5);opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap';
+  requestAnimationFrame(function(){ t.style.opacity = '1'; });
+  clearTimeout(t._t);
+  t._t = setTimeout(function(){ t.style.opacity = '0'; }, 2400);
+}
 const SHARE_URL = location.origin + location.pathname;
-
 async function shareStop(item){
-  const when = (item._day ? item._day.n + ' ' +item._day.date + ' · ' : '') + (item.time || '');
+  const when = (item._day ? item._day.n + ' ' + item._day.date + ' · ' : '') + (item.time || '');
   const data = { title: when + ' ' + (item.name || ''),
-    text: when + ' - ' + (item.name || '') + ' | ' + (item.hours || '—') + '\n\n' + (item.why || '') + '\n\n' + (item.tip || ''),
+    text: when + ' — ' + (item.name || '') + ' | ' + (item.hours || '—') + '\n\n' + (item.why || '') + '\n\n' + (item.tip || ''),
     url: SHARE_URL + '#card-' + item.id };
   try {
-    if (navigator.share) { await navigator.share(data); return; }
+    if (navigator.share){ await navigator.share(data); return; }
     await copyFallback(data);
   } catch(e){ if (e && e.name !== 'AbortError') await copyFallback(data); }
 }
 async function copyFallback(data){
   const text = data.title + '\n' + data.text + '\n' + data.url;
-  try { await navigator.clipboard.writeText(text); toast('Copied - paste into WhatsApp'); }
+  try { await navigator.clipboard.writeText(text); toast('Copied — paste into WhatsApp'); }
   catch(e){ toast('Share link: ' + data.url); }
 }
-function toast(msg){
-  let t = document.getElementById('toast');
-  if (!t){ t = document.createElement('div'); t.id='toast'; document.body.appendChild(t); }
-  t.textContent = msg;
-  t.style.cssText = 'position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);'
-    + 'background:#141210;color:#f6f3ee;padding:11px 18px;border-radius:999px;font-size:13px;font-weight:600;'
-    + 'z-index:90;box-shadow:0 10px 30px -8px rgba(0,0,0,.5);opacity:0;transition:opacity .2s;pointer-events:none';
-  requestAnimationFrame(function(){ t.style.opacity='1'; });
-  clearTimeout(t._t);
-  t._t = setTimeout(function(){ t.style.opacity='0'; }, 2600);
+
+/* delegated click */
+document.addEventListener('click', (e) => {
+  const el = e.target.closest('[data-act]');
+  if (!el) return;
+  const a = el.dataset.act;
+  const moreVeil = document.getElementById('more-veil');
+  if (a === 'tab'){ state.tab = el.dataset.tab; renderAll(); window.scrollTo({top:0, behavior:'instant'}); return; }
+  if (a === 'filter'){ state.filter = el.dataset.filter; renderChips(); renderMain(); return; }
+  if (a === 'day'){ state.day = el.dataset.day; state.filter = 'all'; state.tab = 'feed'; renderAll(); window.scrollTo({top:0, behavior:'instant'}); return; }
+  if (a === 'react'){ ItineraryStore.toggleReaction(el.dataset.day, el.dataset.item, el.dataset.type); return; }
+  if (a === 'expand'){
+    const id = el.dataset.id;
+    if (state.open.has(id)) state.open.delete(id); else state.open.add(id);
+    renderMain(); return;
+  }
+  if (a === 'note-more'){
+    const id = el.dataset.id;
+    if (state.noteOpen.has(id)) state.noteOpen.delete(id); else state.noteOpen.add(id);
+    renderMain(); return;
+  }
+  if (a === 'take'){ state.typing.add(el.dataset.item); renderMain(); return; }
+  if (a === 'share'){ const it = findItem(el.dataset.item); if (it) shareStop(it); return; }
+  if (a === 'add-stop'){ ItineraryStore.addItem(el.dataset.day, {name:'New Activity', time:'12:00'}); toast('Added new stop'); return; }
+  if (a === 'del-stop'){
+    const it = findItem(el.dataset.item);
+    if (confirm('Remove "' + (it ? it.name : 'this stop') + '"?')){ ItineraryStore.deleteItem(el.dataset.day, el.dataset.item); toast('Stop removed'); }
+    return;
+  }
+  if (a === 'cur'){ state.cur = el.dataset.cur; renderMain(); return; }
+  if (a === 'ck'){
+    const id = el.dataset.id;
+    state.checked[id] = !state.checked[id];
+    localStorage.setItem('th2027_check', JSON.stringify(state.checked));
+    renderCheck(); return;
+  }
+  if (a === 'more'){ if (moreVeil) moreVeil.hidden = false; return; }
+  if (a === 'close-more'){ if (moreVeil) moreVeil.hidden = true; return; }
+  if (a === 'trailer'){ openTrailer(); return; }
+  if (a === 'jump'){
+    e.preventDefault();
+    const id = el.dataset.item;
+    state.tab = 'feed'; state.day = 'all'; state.filter = 'all';
+    renderAll();
+    setTimeout(() => {
+      const t = document.getElementById('card-' + id);
+      if (t){ t.scrollIntoView({behavior:'smooth', block:'center'}); t.classList.add('flashme'); setTimeout(()=>t.classList.remove('flashme'), 1600); }
+    }, 40);
+    return;
+  }
+  if (a === 'copy-link'){
+    (async () => {
+      const url = SHARE_URL + '#shared=' + ItineraryStore.exportShareHash();
+      try { await navigator.clipboard.writeText(url); toast('Shareable link copied'); }
+      catch(err){ const inp = document.getElementById('import-input'); if (inp) inp.value = url; toast('Link placed in the box — copy it'); }
+    })();
+    return;
+  }
+  if (a === 'download-json'){
+    const blob = new Blob([JSON.stringify(ItineraryStore.getState(), null, 2)], {type:'application/json'});
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(blob); link.download = 'japan-2027-itinerary.json';
+    document.body.appendChild(link); link.click();
+    setTimeout(() => { URL.revokeObjectURL(link.href); link.remove(); }, 200);
+    toast('JSON backup downloaded'); return;
+  }
+});
+document.querySelectorAll('.veil').forEach(v => {
+  v.addEventListener('click', (e) => { if (e.target === v){ v.hidden = true; if (v.id === 'trailer-veil') closeTrailer(); } });
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') document.querySelectorAll('.veil').forEach(v => { if (!v.hidden){ v.hidden = true; closeTrailer(); } });
+});
+
+/* save on blur */
+document.addEventListener('focusout', (e) => {
+  const el = e.target;
+  if (!el || !el.classList) return;
+  if (el.classList.contains('take-input') && !el.classList.contains('day-notes-input')){
+    const dayId = el.dataset.day, itemId = el.dataset.item;
+    const v = el.value.trim();
+    const it = findDayItem(dayId, itemId);
+    const prev = it ? String(it.comment || '').trim() : '';
+    if (state.typing.has(itemId)) state.typing.delete(itemId);
+    if (v === prev){ renderMain(); return; }
+    ItineraryStore.updateItem(dayId, itemId, { comment: v });
+    toast(v ? 'Family take saved' : 'Take cleared');
+    return;
+  }
+  if (el.classList.contains('day-notes-input')){
+    const dayId = el.dataset.dayNotes;
+    const d = DATA.days.find(x => x.id === dayId);
+    if (el.value === (d ? String(d.notes || '') : '')) return;
+    ItineraryStore.setDayNotes(dayId, el.value);
+    toast('Day note saved');
+    return;
+  }
+  if (el.dataset && el.dataset.editField){
+    const dayId = el.dataset.day, itemId = el.dataset.item, field = el.dataset.editField;
+    const val = el.textContent.trim();
+    const it = findDayItem(dayId, itemId);
+    const prevVal = it ? String(it[field] == null ? '' : it[field]).trim() : '';
+    if (val === prevVal) return;
+    ItineraryStore.updateItem(dayId, itemId, { [field]: val });
+  }
+});
+document.addEventListener('keydown', (e) => {
+  const el = e.target;
+  if (el && el.dataset && (el.dataset.editField === 'time' || el.dataset.editField === 'name') && e.key === 'Enter'){
+    e.preventDefault(); el.blur();
+  }
+});
+
+/* trailer */
+function openTrailer(){
+  const veil = document.getElementById('trailer-veil'), vid = document.getElementById('trailer-video');
+  if (!veil || !vid) return;
+  veil.hidden = false; vid.play().catch(()=>{});
 }
-
-
-/* ---------------- trailer player ---------------- */
+function closeTrailer(){
+  const veil = document.getElementById('trailer-veil'), vid = document.getElementById('trailer-video');
+  if (!veil || !vid) return;
+  try { vid.pause(); vid.currentTime = 0; } catch(e){}
+}
 (function(){
-  const veil = document.getElementById('trailer-veil');
-  const vid = document.getElementById('trailer-video');
-  if (!veil) return;
-  const open = ()=>{ veil.hidden = false; vid.play().catch(()=>{}); };
-  const close = ()=>{ vid.pause(); vid.currentTime = 0; veil.hidden = true; };
-  const btn = document.getElementById('hero-play');
-  if (btn) btn.onclick = open;
-  document.getElementById('trailer-close').onclick = close;
-  veil.onclick = (e)=>{ if (e.target === veil) close(); };
-  document.addEventListener('keydown', (e)=>{ if (e.key === 'Escape' && !veil.hidden) close(); });
+  const close = document.getElementById('trailer-close');
+  if (close) close.onclick = (e) => { e.stopPropagation(); document.getElementById('trailer-veil').hidden = true; closeTrailer(); };
 })();
 
-/* ---------------- edit controls & share modal ---------------- */
-function initEditorControls(){
+/* more sheet controls */
+function initMoreControls(){
   const editToggle = document.getElementById('edit-toggle');
-  const shareOpen = document.getElementById('share-modal-open');
   const resetBtn = document.getElementById('reset-btn');
-  const shareVeil = document.getElementById('share-veil');
-  const shareClose = document.getElementById('share-modal-close');
-  const copyLinkBtn = document.getElementById('copy-share-link');
-  const dlJsonBtn = document.getElementById('download-json-btn');
-  const importInput = document.getElementById('import-input');
   const importApply = document.getElementById('import-apply-btn');
+  const importInput = document.getElementById('import-input');
   const importFile = document.getElementById('import-file');
-
   if (editToggle){
     editToggle.onclick = () => {
       state.editMode = !state.editMode;
       editToggle.classList.toggle('on', state.editMode);
       editToggle.setAttribute('aria-pressed', String(state.editMode));
-      editToggle.textContent = state.editMode ? '✏️ Editing (Done)' : '✏️ Edit Mode';
+      editToggle.textContent = state.editMode ? '✏️ Editing — tap to finish' : '✏️ Edit the itinerary';
       renderMain();
+      toast(state.editMode ? 'Edit mode on' : 'Edit mode off');
     };
   }
-
   if (resetBtn){
     resetBtn.onclick = () => {
-      if (confirm('Reset all edits, notes, reactions, and custom stops to the default itinerary?')){
-        ItineraryStore.reset();
-        toast('Itinerary reset to default');
-      }
+      if (confirm('Reset all edits, votes, takes and custom stops to the shipped itinerary?')){ ItineraryStore.reset(); toast('Itinerary reset to default'); }
     };
   }
-
-  const openShareModal = () => { if (shareVeil) shareVeil.hidden = false; };
-  const closeShareModal = () => { if (shareVeil) shareVeil.hidden = true; };
-
-  if (shareOpen) shareOpen.onclick = openShareModal;
-  if (shareClose) shareClose.onclick = closeShareModal;
-  if (shareVeil){
-    shareVeil.onclick = (e) => { if (e.target === shareVeil) closeShareModal(); };
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !shareVeil.hidden) closeShareModal(); });
-  }
-
-  if (copyLinkBtn){
-    copyLinkBtn.onclick = async () => {
-      const hash = ItineraryStore.exportShareHash();
-      const url = location.origin + location.pathname + '#shared=' + hash;
-      try {
-        await navigator.clipboard.writeText(url);
-        toast('Shareable link copied!');
-      } catch (e) {
-        if (importInput) importInput.value = url;
-        toast('Link placed in box below — copy it manually');
-      }
-    };
-  }
-
-  if (dlJsonBtn){
-    dlJsonBtn.onclick = () => {
-      const json = JSON.stringify(ItineraryStore.getState(), null, 2);
-      const blob = new Blob([json], { type: 'application/json' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = 'hokkaido-2027-itinerary.json';
-      document.body.appendChild(a);
-      a.click();
-      setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 100);
-      toast('JSON backup downloaded');
-    };
-  }
-
   function applyImportText(raw){
-    const text = (raw || '').trim();
+    const text = String(raw || '').trim();
     if (!text){ toast('Paste a #shared= link or JSON first'); return; }
     let ok = false;
     if (text.includes('#shared=')){
-      const hash = text.split('#shared=')[1].trim();
-      ok = ItineraryStore.importShareHash(hash);
+      ok = ItineraryStore.importShareHash(text.split('#shared=')[1].trim());
     } else if (text.startsWith('{')){
       try {
         const parsed = JSON.parse(text);
         if (parsed && Array.isArray(parsed.days)){
-          const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(parsed))));
-          ok = ItineraryStore.importShareHash(encoded);
+          ok = ItineraryStore.importShareHash(btoa(unescape(encodeURIComponent(JSON.stringify(parsed)))));
         }
-      } catch (e) { ok = false; }
-    } else {
-      ok = ItineraryStore.importShareHash(text);
-    }
-    if (ok){
-      if (importInput) importInput.value = '';
-      closeShareModal();
-      toast('Itinerary imported!');
-    } else {
-      toast('Invalid share link or JSON');
-    }
+      } catch(e){ ok = false; }
+    } else { ok = ItineraryStore.importShareHash(text); }
+    if (ok){ if (importInput) importInput.value = ''; document.getElementById('more-veil').hidden = true; toast('Itinerary imported'); }
+    else toast('Invalid share link or JSON');
   }
-
-  if (importApply && importInput){
-    importApply.onclick = () => applyImportText(importInput.value);
-  }
+  if (importApply && importInput) importApply.onclick = () => applyImportText(importInput.value);
   if (importFile){
     importFile.onchange = (e) => {
       const file = e.target.files && e.target.files[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = () => {
-        applyImportText(String(reader.result || ''));
-        importFile.value = '';
-      };
+      reader.onload = () => { applyImportText(String(reader.result || '')); importFile.value = ''; };
       reader.readAsText(file);
     };
   }
 }
 
-/* ---------------- boot ---------------- */
+/* offline / install / sw */
+function netStatus(){
+  const on = navigator.onLine, b = document.getElementById('offline-badge');
+  if (!b) return;
+  b.classList.toggle('show', !on);
+  b.textContent = on ? '' : '📡 Offline — showing saved trip';
+}
+function registerSW(){ if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{}); }
+function installPrompt(){
+  const card = document.getElementById('install-card');
+  if (!card) return;
+  const dismissed = localStorage.getItem('th2027_install');
+  const standalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  if (!dismissed && !standalone) card.classList.add('show');
+  const yes = document.getElementById('install-yes'), no = document.getElementById('install-no');
+  if (yes) yes.onclick = () => toast('In Safari: tap Share, then Add to Home Screen');
+  if (no) no.onclick = () => { card.classList.remove('show'); localStorage.setItem('th2027_install','1'); };
+}
+
+/* boot */
 async function boot(){
-  // venues.json already carries trip + budget + checklist + days.
-  // photos.json is optional - the app degrades to typographic placeholders.
   const [d, ph, cl] = await Promise.all([
-    fetch('venues.json').then(r=>r.json()),
-    fetch('parts/photos.json').then(r=>r.json()).catch(()=>({})),
-    fetch('parts/climate.json').then(r=>r.json()).catch(()=>null),
+    fetch('venues.json').then(r => r.json()),
+    fetch('parts/photos.json').then(r => r.json()).catch(() => ({})),
+    fetch('parts/climate.json').then(r => r.json()).catch(() => null),
   ]);
   CLIMATE = cl;
   DATA = ItineraryStore.init(d);
-
   const rawHash = window.location.hash || '';
   if (rawHash.includes('#shared=')){
     const encoded = rawHash.split('#shared=')[1];
     if (encoded && ItineraryStore.importShareHash(encoded)){
       DATA = ItineraryStore.getState();
       toast('Shared itinerary loaded');
-      if (history.replaceState){
-        history.replaceState(null, '', location.pathname + location.search);
-      }
+      if (history.replaceState) history.replaceState(null, '', location.pathname + location.search);
     }
   }
-
-  ItineraryStore.subscribe((nextState) => {
-    DATA = nextState || ItineraryStore.getState();
-    renderTabs();
-    renderMain();
-    renderBudget();
-  });
-
-  // photos.json maps query -> one verified candidate (or a list of them)
+  ItineraryStore.subscribe((nextState) => { DATA = nextState || ItineraryStore.getState(); renderStories(); renderMain(); });
   for (const [q, v] of Object.entries(ph)){
     if (!v) continue;
     const c = Array.isArray(v) ? v[0] : v;
     if (c && c.thumb) PHOTO[q] = c;
   }
-  initEditorControls();
-  renderMast(); renderTabs(); renderPills(); renderMain(); renderBudget(); renderCheck();
-  renderNow(); renderClimate(); netStatus(); registerSW(); installPrompt();
+  initMoreControls();
+  netStatus(); registerSW();
+  renderAll();
+  installPrompt();
   setInterval(renderNow, 60000);
   window.addEventListener('online', netStatus);
   window.addEventListener('offline', netStatus);
+  if (location.hash.startsWith('#card-')){
+    setTimeout(() => {
+      const t = document.getElementById(location.hash.slice(1));
+      if (t){ t.scrollIntoView({block:'start'}); t.classList.add('flashme'); }
+    }, 120);
+  }
 }
-boot().catch(err=>{
+boot().catch(err => {
   document.getElementById('main').innerHTML =
-    '<div class="empty"><p class="big">Could not load the itinerary data.</p><p>'+
-    (err && err.message ? err.message : 'Unknown error')+
-    '</p><p>Pull down to retry, or open venues.json directly.</p></div>';
+    '<div class="empty"><b>Could not load the itinerary data.</b>' + esc(err && err.message ? err.message : 'Unknown error') +
+    '<br>Pull down to retry, or open venues.json directly.</div>';
 });
 </script>
-
-<div class="veil" id="trailer-veil" hidden>
-  <div class="trailer">
-    <button class="xbtn" id="trailer-close" aria-label="Close">✕</button>
-    <video id="trailer-video" playsinline controls preload="none"
-      poster="media/og-card.png" aria-label="Trip trailer">
-      <source src="media/teaser-34s.mp4" type="video/mp4">
-    </video>
-    <div class="tcap">34 seconds of the trip · tap to play</div>
-  </div>
-</div>
-
-<div class="veil" id="share-veil" hidden>
-  <div class="share-modal" role="dialog" aria-modal="true" aria-labelledby="sm-title">
-    <button type="button" class="sm-x" id="share-modal-close" aria-label="Close">✕</button>
-    <h3 id="sm-title">Share &amp; Backup Itinerary</h3>
-    <p class="sm-sub">Share your edits with Nikki or Jay via link, or save a JSON backup.</p>
-    <div class="sm-actions">
-      <button type="button" class="sm-btn primary" id="copy-share-link">🔗 Copy Shareable Link</button>
-      <button type="button" class="sm-btn" id="download-json-btn">💾 Download JSON Backup</button>
-    </div>
-    <div class="sm-sep">
-      <label for="import-input">Import JSON / Link</label>
-      <textarea id="import-input" placeholder="Paste a #shared=... link or JSON backup here..."></textarea>
-      <div class="sm-row">
-        <button type="button" class="sm-btn primary" id="import-apply-btn">Import</button>
-        <input type="file" id="import-file" accept=".json,application/json" aria-label="Import JSON file">
-      </div>
-    </div>
-  </div>
-</div>
-
 </body>
 </html>
