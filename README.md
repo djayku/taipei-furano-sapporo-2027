@@ -14,6 +14,8 @@ Offline-first family travel companion & itinerary planner for Jay, Nikki & kids 
 - Family UGC: per-stop votes (⭐ Must · 👍 Fun · 🤔 Discuss · ❌ Skip), family takes, and a day chat note per day — all saved locally and in the share link
 - Callouts for critical flags, Tabelog ratings and kid scores on every stop
 - Bottom dock: Feed · Days · Cost · Prep (checklist, weather normals, trip shape, notes)
+- Light "Airbnb × Apple" UI: white cards, floating segmented dock, SVG icons, static header (no floating bar)
+- Photography: 30 trip images regenerated as clean realistic travel photos (no slop)
 - Full offline PWA (service worker, home-screen installable, share/export)
 
 ## Open action items
