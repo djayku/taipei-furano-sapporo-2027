@@ -14,7 +14,7 @@
  * Version bumping is required: iOS Safari caches the old worker indefinitely
  * and the "add to home screen" icon will keep serving the old build.
  */
-const VERSION = 'th2027-v22';
+const VERSION = 'th2027-v23';
 const SHELL = `shell-${VERSION}`;
 const DATA = `data-${VERSION}`;
 const MEDIA = `media-${VERSION}`;
@@ -35,7 +35,6 @@ const SHELL_URLS = [
   './media/og-card.png',
   './media/splash.png',
   './media/hero-banner.png',
-  './media/teaser-34s.mp4',
 ];
 
 self.addEventListener('install', (e) => {

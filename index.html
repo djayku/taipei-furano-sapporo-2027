@@ -316,14 +316,6 @@ textarea.imp{width:100%;border:1px solid var(--line);border-radius:14px;padding:
   </div>
 </nav>
 
-<div class="veil trailer" id="trailer-veil" hidden>
-  <div class="trailer">
-    <button class="sm-x" id="trailer-close" aria-label="Close" style="top:-6px;right:-4px">✕</button>
-    <video id="trailer-video" playsinline controls preload="none" poster="media/og-card.png" aria-label="Trip trailer">
-      <source src="media/teaser-34s.mp4" type="video/mp4">
-    </video>
-    <div class="tcap">34 seconds of the trip · tap to play</div>
-  </div>
 </div>
 
 <script src="scripts/itinerary-store.js"></script>
@@ -410,9 +402,7 @@ function renderStories(){
   const el = document.getElementById('storyrow');
   if (!el) return;
   let html = `<button class="story${state.day==='all'?' on':''}" data-act="day" data-day="all">
-      <span class="ring"><span class="glyph"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg></span></span><em>All</em><small>${DATA.days.length} days</small></button>
-    <button class="story" data-act="trailer">
-      <span class="ring"><img src="img/furano-ski-resort.jpg" alt="" onerror="this.parentNode.innerHTML='<span class=&quot;glyph&quot;>▶</span>'"></span><em>Reel</em><small>0:34</small></button>`;
+      <span class="ring"><span class="glyph"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg></span></span><em>All</em><small>${DATA.days.length} days</small></button>`;
   for (const d of DATA.days){
     const p = dayCover(d);
     const img = p ? `<img src="${esc(p.src)}" alt="" loading="lazy">` : `<span class="glyph">${esc(d.date.split(' ')[1]||'•')}</span>`;
@@ -784,7 +774,6 @@ document.addEventListener('click', (e) => {
   }
   if (a === 'more'){ if (moreVeil) moreVeil.hidden = false; return; }
   if (a === 'close-more'){ if (moreVeil) moreVeil.hidden = true; return; }
-  if (a === 'trailer'){ openTrailer(); return; }
   if (a === 'jump'){
     e.preventDefault();
     const id = el.dataset.item;
@@ -814,7 +803,7 @@ document.addEventListener('click', (e) => {
   }
 });
 document.querySelectorAll('.veil').forEach(v => {
-  v.addEventListener('click', (e) => { if (e.target === v){ v.hidden = true; if (v.id === 'trailer-veil') closeTrailer(); } });
+  v.addEventListener('click', (e) => { if (e.target === v){ v.hidden = true; } });
 });
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') document.querySelectorAll('.veil').forEach(v => { if (!v.hidden){ v.hidden = true; closeTrailer(); } });
@@ -859,21 +848,6 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
-/* trailer */
-function openTrailer(){
-  const veil = document.getElementById('trailer-veil'), vid = document.getElementById('trailer-video');
-  if (!veil || !vid) return;
-  veil.hidden = false; vid.play().catch(()=>{});
-}
-function closeTrailer(){
-  const veil = document.getElementById('trailer-veil'), vid = document.getElementById('trailer-video');
-  if (!veil || !vid) return;
-  try { vid.pause(); vid.currentTime = 0; } catch(e){}
-}
-(function(){
-  const close = document.getElementById('trailer-close');
-  if (close) close.onclick = (e) => { e.stopPropagation(); document.getElementById('trailer-veil').hidden = true; closeTrailer(); };
-})();
 
 /* more sheet controls */
 function initMoreControls(){
